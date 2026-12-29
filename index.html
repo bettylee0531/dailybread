@@ -926,12 +926,198 @@ textarea::placeholder, input.line::placeholder, .add-bar input::placeholder{colo
 .pass-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px;padding-left:4px}
 .pass-ref{flex:1;min-width:120px;font-size:18px;color:#3a3026;cursor:pointer;line-height:32px}
 .pick-chs .chip, .pick-vs .chip, .pick-books .chip{user-select:none;-webkit-user-select:none}
+/* ===== 설교 탭 ===== */
+.tab.c2{background-color:var(--tab-c2)}
+body[data-view=sermon] #v-sermon-cal,
+body[data-view=sermon-read] #v-sermon-read,
+body[data-view=sermon-edit] #v-sermon-edit{display:block}
+#sermonCalGrid .mday.sun{background:rgba(176,112,112,.09);border-color:rgba(176,112,112,.24)}
+#sermonCalGrid .mday.mute{background:transparent}
+#sermonCalGrid .mday[data-iso]{cursor:pointer}
+#sermonCalGrid .mday .ref{color:#5a4e40}
+#sermonCalGrid .mday .svc{margin-top:4px;font-size:12px;color:#7a5a3a;-webkit-text-stroke:0;text-align:center;line-height:1.3}
+.sermon-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.sermon-meta .full{grid-column:1 / -1}
+.sermon-meta .line, .sermon-title-line{font-size:18px}
+.sermon-title-line{font-size:20px}
+.svc-wrap{position:relative}
+.svc-btn{
+  width:100%;text-align:left;border:none;border-bottom:1px solid var(--rule);background:transparent;
+  font-size:18px;line-height:32px;height:32px;padding:0 26px 0 4px;cursor:pointer;position:relative;color:#3a3026;
+  -webkit-text-stroke:0;
+}
+.svc-btn.placeholder{color:#b5a894}
+.svc-btn::after{content:"▾";position:absolute;right:6px;top:0;color:#6b5c4c;font-size:15px}
+.svc-menu{
+  position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);min-width:200px;
+  background:var(--paper-on) var(--paper-img) center/800px;
+  border:1px solid var(--paper-border);border-radius:8px;
+  box-shadow:0 10px 22px rgba(70,50,25,.18);padding:6px 0;max-height:420px;overflow:auto;
+}
+.svc-opt{
+  display:block;width:100%;text-align:left;border:0;background:transparent;
+  padding:6px 14px;font-size:17px;color:#3a3026;cursor:pointer;line-height:1.4;
+}
+.svc-opt:hover,.svc-opt:focus-visible{background:rgba(176,138,74,.12);outline:none}
+.svc-opt.on{background:rgba(176,138,74,.2)}
+.svc-other{margin-top:6px}
+.point-row{display:flex;align-items:flex-start;gap:8px;margin:0 0 8px}
+.point-row .point-n{flex:0 0 auto;min-width:1.4em;font-size:18px;line-height:32px;color:#6b5c4c}
+.point-row textarea{flex:1;min-width:0}
+.point-row .pass-del{flex:0 0 auto;margin-top:3px}
+.point-view{display:flex;align-items:flex-start;gap:8px}
+.point-view .point-n{flex:0 0 auto;min-width:1.4em;color:#6b5c4c}
+.point-view .ruled{flex:1;min-width:0;white-space:pre-wrap}
+.pray-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.pray-head .sec-label{margin:0}
+.btn-to-pray{
+  border:1px solid var(--btn-border);background:rgba(255,255,255,.45);
+  border-radius:16px;padding:2px 11px;font-size:13px;color:#3a3026;cursor:pointer;-webkit-text-stroke:0;
+}
+.sermon-badge{
+  display:inline-block;padding:1px 10px 2px;border:1px solid #d4cbb8;border-radius:12px;
+  font-size:14px;color:#5a4e40;background:rgba(255,252,245,.5);-webkit-text-stroke:0;
+}
+.sermon-view-title{margin:2px 0 4px;font-size:24px;color:#3a3026;line-height:1.35;font-weight:400}
+.sermon-view-preacher{margin:0 0 6px;font-size:15px;color:#5a4e40}
+.sermon-head-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.collect-item .d-svc{font-size:14px;color:#7a5a3a;margin:0 0 4px}
+@media(max-width:700px){
+  .sermon-meta{grid-template-columns:1fr}
+  #sermonCalGrid .mday .svc{display:none}
+  .sermon-view-title{font-size:21px}
+  .point-row .pass-del{padding:3px 8px;font-size:13px}
+}
+
+/* ===== 설교 기억하기: 이번 주 말씀 · 적용점 체크 · 다시 꺼내 보기 ===== */
+.sermon-cards{display:flex;flex-direction:column;gap:10px;padding:0 8px 14px 8px;max-width:880px}
+.sermon-cards:empty{display:none}
+.sermon-cards.today-cards{padding-top:16px;padding-bottom:0}
+.sermon-cards.today-cards + .toolbar{margin-top:12px}
+.scard{
+  position:relative;
+  background:rgba(255,252,245,.62);
+  border:1px solid rgba(160,120,90,.28);border-radius:4px;
+  box-shadow:0 2px 6px rgba(70,50,25,.08);
+  padding:10px 14px 11px 16px;
+}
+.scard::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px;background:rgba(176,138,74,.55)}
+.scard-kicker{margin:0 0 4px;font-size:13px;color:#7a5a3a;letter-spacing:.02em;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.scard-main{cursor:pointer}
+.scard-title{margin:0 0 3px;font-size:19px;color:#3a3026;line-height:1.35}
+.scard-line{margin:2px 0 0;font-size:15px;color:#4a3e32;line-height:1.55;white-space:pre-wrap}
+.scard-line .k{color:#6b5c4c;font-size:13px;margin-right:6px}
+.scard-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.scard .sermon-badge{font-size:13px}
+.apply-check{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  border:1px solid var(--btn-border);background:rgba(255,255,255,.45);
+  border-radius:16px;padding:2px 11px 3px;font-size:14px;color:#3a3026;-webkit-text-stroke:0;
+  user-select:none;
+}
+.apply-check input{accent-color:#7a5a3a;width:15px;height:15px;margin:0;cursor:pointer}
+.apply-check.on{background:rgba(176,138,74,.18);border-color:rgba(130,95,50,.45)}
+.apply-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.apply-head .sec-label{margin:0}
+.prev-apply{
+  border:1px dashed rgba(160,120,90,.45);border-radius:4px;padding:10px 14px;
+  background:rgba(255,252,245,.4);
+}
+.prev-apply .pa-date{font-size:14px;color:#5a4e40}
+.prev-apply .pa-text{margin:4px 0 8px;font-size:17px;line-height:1.6;white-space:pre-wrap}
+.review-item{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.review-item .rv-body{flex:1;min-width:200px;cursor:pointer}
+.review-item .rv-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+@media(max-width:700px){
+  .sermon-cards{padding-left:4px;padding-right:4px}
+  .scard-title{font-size:18px}
+}
+
+.cal-remind{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0}
+.cal-remind .btn-cal{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--btn-border);background:rgba(255,255,255,.45);
+  border-radius:16px;padding:3px 12px 4px;font-size:14px;color:#3a3026;cursor:pointer;
+  text-decoration:none;-webkit-text-stroke:0;
+}
+.cal-remind .btn-cal:hover{background:rgba(176,138,74,.14)}
+.cal-remind .dow-lab{font-size:13px;color:#6b5c4c}
+.cal-remind select{
+  font-family:inherit;font-size:14px;color:#3a3026;
+  border:1px solid var(--btn-border);background:rgba(255,255,255,.45);
+  border-radius:12px;padding:2px 6px;cursor:pointer;
+}
+
+
+/* ===== 다시 꺼내 보기 팝업 ===== */
+.review-layer{
+  display:none;position:fixed;inset:0;z-index:55;
+  background:rgba(70,50,25,.28);
+  align-items:center;justify-content:center;padding:24px;
+}
+.review-layer:not([hidden]){display:flex}
+.review-modal{
+  background:var(--paper-on) var(--paper-img) center/800px;
+  border:1px solid var(--paper-border);border-radius:12px;
+  box-shadow:0 14px 32px rgba(70,50,25,.22);
+  width:100%;max-width:500px;max-height:min(86vh,760px);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.review-pop-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:18px 14px 10px 22px;border-bottom:1px solid var(--header-line);
+}
+.review-pop-title{margin:0;font-size:22px;color:#3a3026;line-height:1.3}
+.review-pop-sub{margin:2px 0 0;font-size:14px;color:#6b5c4c}
+.review-pop-x{
+  border:0;background:transparent;color:#5a4e40;font-size:28px;line-height:1;
+  padding:0 8px;cursor:pointer;-webkit-text-stroke:0;
+}
+.review-pop-x:hover{color:#3a3026}
+.review-pop-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 22px 4px;overscroll-behavior:contain}
+.review-pop-item{padding:12px 0 12px}
+.review-pop-item + .review-pop-item{border-top:1px dashed rgba(160,120,90,.38)}
+.review-pop-item .scard-title{font-size:20px}
+.review-pop-actions{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px}
+.review-pop-link{
+  border:0;background:transparent;padding:2px 0;font-size:15px;color:#6b4a2a;cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px;-webkit-text-stroke:0;
+}
+.review-pop-actions .btn-to-pray{font-size:14px;padding:3px 13px}
+.review-pop-foot{
+  display:flex;justify-content:flex-end;gap:8px;
+  padding:12px 22px 16px;border-top:1px solid var(--header-line);
+}
+body.review-pop-open{overflow:hidden}
+@media(max-width:700px){
+  .review-layer{align-items:flex-end;padding:0}
+  .review-modal{
+    max-width:none;width:100%;max-height:90vh;max-height:90dvh;
+    border-radius:16px 16px 0 0;border-bottom:0;
+  }
+  .review-pop-head{padding:16px 10px 10px 18px}
+  .review-pop-title{font-size:21px}
+  .review-pop-body{padding:4px 18px 2px}
+  .review-pop-foot{padding:10px 18px calc(14px + env(safe-area-inset-bottom,0px))}
+  .review-pop-foot .btn-write{width:100%;text-align:center}
+}
+
+/* 설교 탭 위의 작은 다시 꺼내 보기 목록 */
+.review-card.compact{padding:7px 12px 8px 14px}
+.review-card.compact .scard-kicker{font-size:12px;margin-bottom:2px}
+.review-card.compact .review-item{gap:8px;align-items:center}
+.review-card.compact .rv-line{margin:0;font-size:15px;color:#3a3026;line-height:1.45}
+.review-card.compact .rv-line .k{color:#6b5c4c;font-size:13px;margin-right:6px}
+.review-card.compact .sermon-badge{font-size:12px;padding:0 8px 1px;margin-left:6px}
+.review-card.compact .btn-to-pray{font-size:12px;padding:1px 9px}
+.review-card.compact .rv-sep{border-top:1px dashed rgba(160,120,90,.3);margin:5px 0}
 </style>
 </head>
 <body data-view="today">
 <div class="frame">
   <nav class="tabs" aria-label="탭">
     <a class="tab c1 on" data-tab="today" href="#today">오늘 묵상</a>
+    <a class="tab c2" data-tab="sermon" href="#sermon">설교</a>
     <a class="tab c3" data-tab="pray" href="#pray">기도</a>
     <a class="tab c4" data-tab="verse" href="#verse">구절</a>
     <a class="tab c5" data-tab="bible" href="#bible">성경</a>
@@ -1028,6 +1214,7 @@ textarea::placeholder, input.line::placeholder, .add-bar input::placeholder{colo
 
       <!-- TODAY CALENDAR (default 오늘 묵상) -->
       <div class="view" id="v-today-cal">
+        <div class="sermon-cards today-cards" id="todaySermonCards"></div>
         <div class="toolbar">
           <div class="date-nav">
             <button class="nav-btn" type="button" id="calPrev" aria-label="이전 달">‹</button>
@@ -1075,6 +1262,7 @@ textarea::placeholder, input.line::placeholder, .add-bar input::placeholder{colo
           <span class="tchip" data-filter="feeling">느낀 점</span>
           <span class="tchip" data-filter="apply">적용점</span>
           <span class="tchip" data-filter="prayer">기도</span>
+          <span class="tchip" data-filter="sermon">설교</span>
         </div>
         <p class="collect-note collect-note-desk" id="colNoteDesk">날짜를 누르면 기록이 열려요. 같은 날을 다시 누르면 달력만 보여요.</p>
         <p class="collect-note collect-note-mob" id="colNoteMob">날짜를 누르면 아래에 기록이 열려요. 같은 날을 다시 누르면 달력만 보여요.</p>
@@ -1125,6 +1313,113 @@ textarea::placeholder, input.line::placeholder, .add-bar input::placeholder{colo
         </div>
         <div id="bibleByBook"></div>
         <div id="bibleReading" hidden></div>
+      </div>
+
+      <!-- SERMON CALENDAR -->
+      <div class="view" id="v-sermon-cal">
+        <div class="sermon-cards" id="sermonReviewCards" style="padding-top:16px;padding-bottom:0"></div>
+        <div class="toolbar">
+          <div class="date-nav">
+            <button class="nav-btn" type="button" id="sCalPrev" aria-label="이전 달">‹</button>
+            <div class="date-label" id="sCalLabel">2026년 12월</div>
+            <button class="nav-btn" type="button" id="sCalNext" aria-label="다음 달">›</button>
+            <button class="jump" type="button" id="sCalToday">오늘</button>
+          </div>
+          <div class="streak"><span id="sCalCount">이번 달 설교 0편</span></div>
+        </div>
+        <div class="today-actions">
+          <button type="button" class="btn-write" id="btnWriteSermonToday">오늘 설교 기록하기</button>
+        </div>
+        <div class="month-cal" id="sermonCalGrid"></div>
+        <p class="cal-note">기록이 있는 날을 누르면 그날 설교 노트가 열려요. 아직 없는 날을 누르면 그날을 새로 적을 수 있어요.</p>
+      </div>
+
+      <!-- SERMON READ -->
+      <div class="view" id="v-sermon-read">
+        <div class="toolbar">
+          <div class="date-nav">
+            <button class="back-cal" type="button" id="sReadBackCal">‹ 달력</button>
+            <button class="nav-btn" type="button" id="sReadPrev" aria-label="이전 날">‹</button>
+            <div class="date-label" id="sReadLabel">—</div>
+            <button class="nav-btn" type="button" id="sReadNext" aria-label="다음 날">›</button>
+          </div>
+        </div>
+        <div class="stack day-read" id="sReadBody"></div>
+      </div>
+
+      <!-- SERMON EDIT -->
+      <div class="view" id="v-sermon-edit">
+        <div class="toolbar">
+          <div class="date-nav">
+            <button class="back-cal" type="button" id="sEditBackCal">‹ 달력</button>
+            <button class="nav-btn" type="button" id="sPrevDay" aria-label="이전 날">‹</button>
+            <div class="date-label" id="sEditLabel">—</div>
+            <button class="nav-btn" type="button" id="sNextDay" aria-label="다음 날">›</button>
+            <button class="jump" type="button" id="sJumpToday">오늘</button>
+            <span class="save-dot" id="sSaveDot"></span>
+          </div>
+        </div>
+        <div class="edit-actions" id="sEditActions" hidden>
+          <button type="button" class="btn-write ghost danger" id="btnDeleteSermonEdit">이 날 설교 지우기</button>
+        </div>
+        <div class="sermon-cards" id="sPrevApply"></div>
+        <div class="stack">
+          <section class="sermon-meta">
+            <div>
+              <p class="sec-label">예배 구분</p>
+              <div class="svc-wrap" id="svcWrap">
+                <button type="button" class="svc-btn placeholder" id="svcBtn" aria-haspopup="listbox" aria-expanded="false">예배 구분을 골라 주세요</button>
+                <div class="svc-menu" id="svcMenu" role="listbox" hidden></div>
+              </div>
+              <input class="line svc-other" id="s-serviceOther" placeholder="예배 구분을 직접 적어 주세요" hidden>
+            </div>
+            <div>
+              <p class="sec-label">설교자</p>
+              <input class="line" id="s-preacher" placeholder="설교하신 분을 적어 주세요">
+            </div>
+            <div class="full">
+              <p class="sec-label">설교 제목</p>
+              <input class="line sermon-title-line" id="s-title" placeholder="설교 제목을 적어 주세요">
+            </div>
+          </section>
+          <section>
+            <div class="ref-tools">
+              <div>
+                <p class="sec-label">설교 본문</p>
+              </div>
+              <span class="tchip on" id="sChipKrv" role="button" tabindex="0">개역한글</span>
+              <span class="tchip" id="sChipKjv" role="button" tabindex="0">KJV</span>
+            </div>
+            <div id="sBibleLoad" hidden>성경 글을 불러오는 중이에요…</div>
+            <div id="sPassageBlocks"></div>
+            <button type="button" class="btn-add-pass" id="sBtnAddPassage">+ 본문 추가</button>
+            <p class="attr hidden" id="sAttrLine">성경전서 개역한글판, 대한성서공회 1961</p>
+          </section>
+          <section>
+            <p class="sec-label">한 줄 요약</p>
+            <textarea class="ruled sm" id="s-summary" rows="2" placeholder="설교를 한 줄로 요약해 보세요"></textarea>
+          </section>
+          <section>
+            <p class="sec-label">대지별 설교 노트</p>
+            <div id="sPoints"></div>
+            <button type="button" class="btn-add-pass" id="sBtnAddPoint">+ 대지 추가</button>
+          </section>
+          <section>
+            <p class="sec-label">마음에 남는 말씀</p>
+            <textarea class="ruled sm" id="s-memorable" rows="2" placeholder="설교 중 마음에 남은 말씀을 적어 보세요"></textarea>
+          </section>
+          <section>
+            <div class="apply-head"><p class="sec-label">적용점</p><span id="sEditApplyCheck"></span></div>
+            <textarea class="ruled sm" id="s-apply" rows="2" placeholder="이번 주에 실천할 것을 적어 보세요"></textarea>
+          </section>
+          <section>
+            <div class="pray-head">
+              <p class="sec-label">기도</p>
+              <button type="button" class="btn-to-pray" id="sBtnToPray">기도 탭에 추가</button>
+            </div>
+            <textarea class="ruled sm" id="s-prayer" rows="2" placeholder="설교를 듣고 드리는 기도를 적어 보세요"></textarea>
+          </section>
+        </div>
       </div>
 
       <!-- SEARCH -->
@@ -1204,6 +1499,22 @@ textarea::placeholder, input.line::placeholder, .add-bar input::placeholder{colo
   </div>
 </div>
 
+<div class="review-layer" id="reviewLayer" hidden>
+  <div class="review-modal" role="dialog" aria-modal="true" aria-labelledby="reviewPopTitle">
+    <div class="review-pop-head">
+      <div>
+        <p class="review-pop-title" id="reviewPopTitle">다시 꺼내 보는 말씀</p>
+        <p class="review-pop-sub">지난 설교를 다시 떠올려 보세요.</p>
+      </div>
+      <button type="button" class="review-pop-x" id="reviewPopClose" aria-label="닫기">×</button>
+    </div>
+    <div class="review-pop-body" id="reviewPopBody"></div>
+    <div class="review-pop-foot">
+      <button type="button" class="btn-write ghost" id="reviewPopLater">내일 다시 보기</button>
+    </div>
+  </div>
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
 import {
@@ -1268,7 +1579,7 @@ function emptyEntry() {
     thanks: ["","",""], prayer: "", mood: "맑음", updatedAt: null
   };
 }
-function emptyData() { return { entries: {}, prayers: [], verses: [], reading: {} }; }
+function emptyData() { return { entries: {}, prayers: [], verses: [], reading: {}, sermons: {} }; }
 
 function entryHasUserText(e) {
   if (!e) return false;
@@ -1435,20 +1746,27 @@ function migrateEntry(raw) {
 
 /* ===== state ===== */
 let view = "today";
+let sermonDate = todayISO();
+let serYear, serMonth;
 let currentDate = todayISO();
 let calYear, calMonth, colYear, colMonth;
 {
   const t = parseISO(currentDate);
   calYear = colYear = t.y; calMonth = colMonth = t.m;
+  serYear = t.y; serMonth = t.m;
 }
 let collectFilter = "all";
 let collectSel = null;
 let bibleSeg = "books";
+let pendingSermonDeletes = new Set();
 let pendingDeletes = new Set();
 let pendingRemovedVerseIds = new Set();
 let suppressSave = false;
 let formHydrating = false;
 let editorHydrated = false;
+let sermonEditorHydrated = false;
+let sermonFormHydrating = false;
+let pickerTarget = "entry";
 let data = loadLocal();
 let currentUser = null;
 let applyingCloud = false;
@@ -1466,17 +1784,21 @@ function loadLocal() {
     const entries = raw.entries || {};
     pendingDeletes.forEach(iso => { delete entries[iso]; });
     const verses = (Array.isArray(raw.verses) ? raw.verses : []).filter(v => !v || !pendingRemovedVerseIds.has(v.id));
+    pendingSermonDeletes = new Set(Array.isArray(raw.pendingSermonDeletes) ? raw.pendingSermonDeletes : []);
+    const sermons = (raw.sermons && typeof raw.sermons === "object") ? { ...raw.sermons } : {};
+    pendingSermonDeletes.forEach(iso => { delete sermons[iso]; });
     return {
       entries,
       prayers: Array.isArray(raw.prayers) ? raw.prayers : [],
       verses,
-      reading: raw.reading && typeof raw.reading === "object" ? raw.reading : {}
+      reading: raw.reading && typeof raw.reading === "object" ? raw.reading : {},
+      sermons
     };
   } catch (e) { return emptyData(); }
 }
 function saveLocal() {
   try {
-    const payload = { ...data, pendingDeletes: [...pendingDeletes], pendingRemovedVerseIds: [...pendingRemovedVerseIds] };
+    const payload = { ...data, pendingDeletes: [...pendingDeletes], pendingRemovedVerseIds: [...pendingRemovedVerseIds], pendingSermonDeletes: [...pendingSermonDeletes] };
     localStorage.setItem(LS_KEY, JSON.stringify(payload));
   } catch (e) {}
 }
@@ -1516,7 +1838,8 @@ function putEntry(iso, entry) {
 
 /* ===== firebase ===== */
 let fbApp = null, fbAuth = null, fbDb = null, fbReady = false;
-let entriesUnsub = null, metaUnsub = null;
+let entriesUnsub = null, metaUnsub = null, sermonsUnsub = null;
+let cloudSermons = {};
 
 try {
   fbApp = initializeApp(FIREBASE_CONFIG);
@@ -1542,6 +1865,8 @@ try {
 function entriesCol(uid) { return collection(fbDb, "users", uid, "dailybreadEntries"); }
 function entryRef(uid, date) { return doc(fbDb, "users", uid, "dailybreadEntries", String(date)); }
 function metaRef(uid) { return doc(fbDb, "users", uid, "data", "dailybread"); }
+function sermonsCol(uid) { return collection(fbDb, "users", uid, "dailybreadSermons"); }
+function sermonRef(uid, date) { return doc(fbDb, "users", uid, "dailybreadSermons", String(date)); }
 
 function scheduleCloud() {
   dirty = true;
@@ -1566,6 +1891,15 @@ async function flushCloud() {
     for (const iso of Object.keys(data.entries || {})) {
       const e = migrateEntry(data.entries[iso]);
       if (entryHasContent(e)) await setDoc(entryRef(uid, iso), e);
+    }
+    for (const iso of [...pendingSermonDeletes]) {
+      await setDoc(sermonRef(uid, iso), { deleted: true, updatedAt: stamped });
+    }
+    pendingSermonDeletes.clear();
+    saveLocal();
+    for (const iso of Object.keys(data.sermons || {})) {
+      const sm = normalizeSermon(data.sermons[iso]);
+      if (sermonHasContent(sm)) await setDoc(sermonRef(uid, iso), sm);
     }
     await setDoc(metaRef(uid), {
       prayers: data.prayers,
@@ -1609,6 +1943,7 @@ function mergeData(local, cloudEntries, cloudMeta) {
     vId.set(v.id, v);
   });
   out.verses = [...vId.values()];
+  out.sermons = mergeSermons(local.sermons || {}, cloudSermons || {});
   out.reading = { ...(cloudMeta.reading||{}) };
   Object.keys(local.reading||{}).forEach(k => {
     const set = new Set([...(out.reading[k]||[]), ...(local.reading[k]||[])]);
@@ -1620,18 +1955,25 @@ function mergeData(local, cloudEntries, cloudMeta) {
 function listenCloud(uid) {
   if (entriesUnsub) entriesUnsub();
   if (metaUnsub) metaUnsub();
+  if (sermonsUnsub) sermonsUnsub();
+  cloudSermons = {};
   const cloudEntries = {};
   let meta = { prayers:[], verses:[], reading:{} };
   const apply = () => {
     const editing = view === "today-edit" && editorHydrated && !formHydrating;
     const keepDate = currentDate;
     const keepEntry = editing ? gatherTodayForm() : null;
+    const editingSermon = view === "sermon-edit" && sermonEditorHydrated && !sermonFormHydrating;
+    const keepSermonDate = sermonDate;
+    const keepSermon = editingSermon ? gatherSermonForm() : null;
     applyingCloud = true;
     data = mergeData(data, cloudEntries, meta);
     if (keepEntry && entryHasContent(keepEntry)) data.entries[keepDate] = keepEntry;
+    if (keepSermon && sermonHasContent(keepSermon)) data.sermons[keepSermonDate] = keepSermon;
     saveLocal();
     if (!editing) render();
     applyingCloud = false;
+    maybeShowReviewPopup();
   };
   entriesUnsub = onSnapshot(entriesCol(uid), snap => {
     snap.forEach(docu => { cloudEntries[docu.id] = docu.data(); });
@@ -1642,6 +1984,12 @@ function listenCloud(uid) {
   }, err => console.warn(err));
   metaUnsub = onSnapshot(metaRef(uid), snap => {
     if (snap.exists()) meta = snap.data();
+    apply();
+  }, err => console.warn(err));
+  sermonsUnsub = onSnapshot(sermonsCol(uid), snap => {
+    snap.forEach(docu => { cloudSermons[docu.id] = docu.data(); });
+    const ids = new Set(snap.docs.map(d => d.id));
+    Object.keys(cloudSermons).forEach(k => { if (!ids.has(k)) delete cloudSermons[k]; });
     apply();
   }, err => console.warn(err));
 }
@@ -1734,6 +2082,7 @@ if (fbReady) {
     else {
       if (entriesUnsub) entriesUnsub();
       if (metaUnsub) metaUnsub();
+      if (sermonsUnsub) sermonsUnsub();
     }
   });
 }
@@ -1968,6 +2317,10 @@ function snippetOf(e, filter) {
   if (filter === "ref") return "";
   return (e.feeling||e.apply||e.prayer||e.summary||"").trim();
 }
+function collectMonthSermons() {
+  const prefix = colYear + "-" + String(colMonth).padStart(2,"0");
+  return Object.keys(data.sermons || {}).filter(k => k.startsWith(prefix) && hasSermon(k)).sort();
+}
 function collectMonthEntries() {
   const prefix = `${colYear}-${String(colMonth).padStart(2,"0")}`;
   return Object.keys(data.entries).filter(k => k.startsWith(prefix) && entryHasContent(getEntry(k))).sort();
@@ -2014,13 +2367,49 @@ function renderCollect() {
   const rest = lead === 0 ? 0 : 7-lead;
   for (let d=1; d<=rest; d++) html += `<div class="cday mute"><span class="num">${d}</span></div>`;
   $("colGrid").innerHTML = html;
-  $("colCount").textContent = `이번 달 ${count}일 기록`;
+  if (collectFilter === "sermon") {
+    const sdates = new Set(collectMonthSermons());
+    count = sdates.size;
+    qsa("#colGrid .cday[data-iso]").forEach(cell => {
+      const iso = cell.dataset.iso;
+      cell.classList.toggle("has", sdates.has(iso));
+      const old = cell.querySelector(".cref");
+      if (old) old.remove();
+      if (sdates.has(iso)) {
+        const sm = getSermon(iso);
+        const lab = sermonServiceLabel(sm) || sermonRefs(sm, true);
+        if (lab) cell.insertAdjacentHTML("beforeend", '<span class="cref">' + esc(lab) + '</span>');
+      }
+    });
+  }
+  $("colCount").textContent = collectFilter === "sermon" ? ("이번 달 설교 " + count + "편") : ("이번 달 " + count + "일 기록");
   updateCollectNote();
   renderCollectDetail();
 }
 function renderCollectDetail() {
   const box = $("colDetail");
   const wrap = box.closest(".collect-wrap") || $("colDetail").parentElement;
+  if (collectFilter === "sermon") {
+    if (wrap) wrap.classList.remove("cal-only");
+    const sdates = collectMonthSermons();
+    const items = sdates.map(iso => {
+      const sm = getSermon(iso);
+      const svc = sermonServiceLabel(sm);
+      const refs = sermonRefs(sm);
+      const text = (sm.summary||"").trim() || (sm.points||[]).map(t => (t||"").trim()).find(Boolean) || "";
+      return '<div class="collect-item' + (iso===collectSel ? " sel" : "") + '" data-iso="' + iso + '">' +
+        '<p class="d-date">' + collectDateLabel(iso) + '</p>' +
+        '<p class="d-svc">예배 구분 · ' + (svc ? esc(svc) : "아직 고르지 않았어요.") + '</p>' +
+        ((sm.title||"").trim() ? '<p class="d-ref" style="font-size:17px">' + esc(sm.title.trim()) + '</p>' : "") +
+        (refs ? '<p class="d-ref">' + esc(refs) + '</p>' : "") +
+        '<p class="d-text' + (text ? "" : " empty") + '">' + (esc(text) || "아직 적지 않았어요.") + '</p>' +
+        '<button type="button" class="d-open" data-open-sermon="' + iso + '">그날 설교 열기</button>' +
+      '</div>';
+    }).join("");
+    box.className = "collect-detail collect-list";
+    box.innerHTML = items || '<p class="d-body">이번 달에 설교 기록이 없어요.</p>';
+    return;
+  }
   if (collectFilter === "all") {
     if (!collectSel) {
       if (wrap) wrap.classList.add("cal-only");
@@ -2227,6 +2616,14 @@ function renderSearch(q) {
       const hit = fields.find(f => match(f));
       if (hit) hits.push({ type:"entry", iso, ref, text: hit, date: iso });
     });
+    Object.keys(data.sermons || {}).forEach(iso => {
+      if (!hasSermon(iso)) return;
+      const sm = getSermon(iso);
+      const ref = sermonRefs(sm) || "";
+      const fields = [sermonServiceLabel(sm), sm.serviceOther, sm.preacher, sm.title, ref, sm.summary, ...(sm.points||[]), sm.memorable, sm.apply, sm.prayer];
+      const hit = fields.find(f => match(f));
+      if (hit) hits.push({ type:"sermon", iso, ref: "설교" + ((sm.title||"").trim() ? " · " + sm.title.trim() : (ref ? " · " + ref : "")), text: hit, date: iso });
+    });
     data.prayers.forEach(p => {
       if (match(p.text)) hits.push({ type:"pray", iso: (p.createdAt||"").slice(0,10), ref:"기도", text: p.text });
     });
@@ -2256,9 +2653,10 @@ function highlightQ(text, q) {
 
 /* ===== picker ===== */
 function isMobile() { return window.matchMedia("(max-width:700px)").matches; }
-function openPicker(editIndex) {
-  const e = currentEntry();
-  const ps = entryPassages(e);
+function openPicker(editIndex, target) {
+  pickerTarget = target === "sermon" ? "sermon" : "entry";
+  const e = pickerTarget === "sermon" ? gatherSermonForm() : currentEntry();
+  const ps = pickerTarget === "sermon" ? sermonPassages(e) : entryPassages(e);
   if (editIndex != null && editIndex !== "" && ps[editIndex]) {
     const pass = ps[editIndex];
     picker.editIndex = +editIndex;
@@ -2286,7 +2684,7 @@ function closePicker() {
   $("sheetLayer").hidden = true;
 }
 function placePickCard() {
-  const btn = $("btnAddPassage"), card = $("pickCard"), layer = $("pickLayer");
+  const btn = pickerTarget === "sermon" ? $("sBtnAddPassage") : $("btnAddPassage"), card = $("pickCard"), layer = $("pickLayer");
   const br = btn.getBoundingClientRect(), lr = layer.getBoundingClientRect();
   let left = br.left - lr.left - 8;
   if (left + 540 > lr.width - 24) left = Math.max(16, lr.width - 564);
@@ -2346,6 +2744,20 @@ async function applyPicker() {
     toast("구절을 골라 주세요.");
     return;
   }
+  if (pickerTarget === "sermon") {
+    const sm = gatherSermonForm();
+    const nextS = { book: picker.book, chapter: picker.chapter, verses: [...picker.verses].sort((a,b)=>a-b) };
+    const sps = sermonPassages(sm);
+    if (picker.editIndex != null && sps[picker.editIndex]) sps[picker.editIndex] = nextS;
+    else sps.push(nextS);
+    sm.passages = sps;
+    putSermon(sermonDate, sm);
+    closePicker();
+    try { await loadBible("krv"); if (sm.showKjv) await loadBible("kjv"); } catch(ex){}
+    await renderSermonPassage();
+    $("sEditActions").hidden = !hasSermon(sermonDate);
+    return;
+  }
   const e = gatherTodayForm();
   const next = { book: picker.book, chapter: picker.chapter, verses: [...picker.verses].sort((a,b)=>a-b) };
   const ps = entryPassages(e);
@@ -2359,9 +2771,661 @@ async function applyPicker() {
   renderPassage();
 }
 
+
+/* ===== 설교 (sermon) ===== */
+const SERVICE_TYPES = ["주일 1부","주일 2부","주일 3부","주일 4부","대학부","대청부","수양회","섬김수양회","리트릿","특강"];
+const SERVICE_OTHER = "기타";
+let svcChoice = "";
+
+function emptySermon() {
+  return {
+    service: "", serviceOther: "", preacher: "", title: "",
+    passages: [], showKrv: true, showKjv: false,
+    summary: "", points: ["", "", ""], memorable: "", apply: "", prayer: "",
+    updatedAt: null
+  };
+}
+function normalizeSermon(raw) {
+  const src = raw || {};
+  const sm = { ...emptySermon(), ...src };
+  sm.passages = (Array.isArray(src.passages) ? src.passages : []).map(normalizePassage).filter(Boolean);
+  sm.points = Array.isArray(src.points) ? src.points.map(x => String(x || "")) : ["", "", ""];
+  ["service","serviceOther","preacher","title","summary","memorable","apply","prayer"].forEach(k => { sm[k] = String(sm[k] || ""); });
+  sm.showKrv = sm.showKrv !== false;
+  sm.showKjv = !!sm.showKjv;
+  sm.appliedDone = !!sm.appliedDone;
+  const rv = (src.reviewed && typeof src.reviewed === "object") ? src.reviewed : {};
+  sm.reviewed = { d7: !!rv.d7, d30: !!rv.d30, d90: !!rv.d90 };
+  return sm;
+}
+function sermonServiceLabel(sm) {
+  if (!sm) return "";
+  if (sm.service === SERVICE_OTHER) return (sm.serviceOther || "").trim() ? "기타 · " + sm.serviceOther.trim() : "기타";
+  return (sm.service || "").trim();
+}
+function sermonPassages(sm) { return sm ? (sm.passages || []).map(normalizePassage).filter(Boolean) : []; }
+function sermonRefs(sm, short) { return sermonPassages(sm).map(p => formatPassageRef(p, short)).filter(Boolean).join(" · "); }
+function sermonHasWriting(sm) {
+  if (!sm) return false;
+  return !!((sm.service||"").trim() || (sm.serviceOther||"").trim() || (sm.preacher||"").trim() || (sm.title||"").trim() ||
+    (sm.summary||"").trim() || (sm.memorable||"").trim() || (sm.apply||"").trim() || (sm.prayer||"").trim() ||
+    (sm.points||[]).some(t => (t||"").trim()));
+}
+function sermonHasContent(sm) {
+  if (!sm || sm.deleted) return false;
+  return sermonHasWriting(sm) || sermonPassages(sm).length > 0;
+}
+function getSermon(iso) {
+  const raw = data.sermons && data.sermons[iso];
+  if (!raw || raw.deleted) return emptySermon();
+  return normalizeSermon(raw);
+}
+function hasSermon(iso) { return sermonHasContent(data.sermons && data.sermons[iso]); }
+function putSermon(iso, sermon) {
+  if (suppressSave) return;
+  const sm = normalizeSermon(sermon);
+  const prev = hasSermon(iso) ? normalizeSermon(data.sermons[iso]) : null;
+  // Never blank or delete a saved sermon just because the form looks empty.
+  if (!sermonHasContent(sm)) return;
+  const TEXT = ["preacher","title","summary","memorable","apply","prayer"];
+  const textOf = (x) => TEXT.some(k => (x[k]||"").trim()) || (x.points||[]).some(t => (t||"").trim());
+  if (prev && sermonHasWriting(prev) && !sermonHasWriting(sm)) {
+    ["service","serviceOther", ...TEXT].forEach(k => { sm[k] = prev[k]; });
+    sm.points = [...prev.points];
+  } else if (prev && textOf(prev) && !textOf(sm)) {
+    // 글 칸을 모두 비운 채 예배 구분만 남은 경우에도 기존 글을 빈 칸으로 덮지 않음
+    TEXT.forEach(k => { sm[k] = prev[k]; });
+    sm.points = [...prev.points];
+  }
+  pendingSermonDeletes.delete(iso);
+  sm.updatedAt = new Date().toISOString();
+  if (!data.sermons) data.sermons = {};
+  data.sermons[iso] = sm;
+  saveLocal();
+  scheduleCloud();
+}
+function mergeSermons(local, cloud) {
+  const out = {};
+  const dates = new Set([...Object.keys(local||{}), ...Object.keys(cloud||{})]);
+  const deleted = new Set([...pendingSermonDeletes]);
+  dates.forEach(d => {
+    if (deleted.has(d)) { pendingSermonDeletes.add(d); return; }
+    const a = local[d], b = cloud[d];
+    if (b && b.deleted && (!a || !a.updatedAt || (b.updatedAt||"") >= (a.updatedAt||""))) return;
+    let pick = (a && b) ? (((a.updatedAt||"") >= (b.updatedAt||"")) ? a : b) : (a || b);
+    if (pick && !pick.deleted) out[d] = pick;
+  });
+  return out;
+}
+function sermonWriteLabel(iso) {
+  return (iso === todayISO() && parseISO(iso).dow === 0) ? "오늘 설교 기록하기" : "이 날 설교 기록하기";
+}
+
+/* sermon calendar */
+function renderSermonCalendar() {
+  $("sCalLabel").textContent = monthLabel(serYear, serMonth);
+  const firstDow = new Date(serYear, serMonth-1, 1).getDay();
+  const n = daysInMonth(serYear, serMonth);
+  const today = todayISO();
+  let count = 0;
+  let html = DOW.map((d,i)=>'<div class="m-dow' + (i===0?" sun":"") + '">' + d + '</div>').join("");
+  for (let i=0;i<firstDow;i++) html += '<div class="mday mute"></div>';
+  for (let d=1; d<=n; d++) {
+    const iso = serYear + "-" + String(serMonth).padStart(2,"0") + "-" + String(d).padStart(2,"0");
+    const has = hasSermon(iso);
+    if (has) count++;
+    const sm = getSermon(iso);
+    const dow = (firstDow + d - 1) % 7;
+    const cls = ["mday", dow===0?"sun":"", iso===today?"today":"", has?"has":""].filter(Boolean).join(" ");
+    let mark = "";
+    if (has) {
+      const svc = sermonServiceLabel(sm);
+      const refs = sermonRefs(sm, true);
+      mark = '<span class="mark"></span>' + (svc ? '<span class="svc">' + esc(svc) + '</span>' : "") +
+        ((sm.title||"").trim() ? '<span class="ref">' + esc(sm.title.trim()) + '</span>' : (refs ? '<span class="ref">' + esc(refs) + '</span>' : ""));
+    }
+    html += '<div class="' + cls + '" data-iso="' + iso + '"><span class="num">' + d + '</span>' + mark + '</div>';
+  }
+  $("sermonCalGrid").innerHTML = html;
+  $("sCalCount").textContent = "이번 달 설교 " + count + "편";
+  $("btnWriteSermonToday").textContent = parseISO(today).dow === 0 ? "오늘 설교 기록하기" : "이 날 설교 기록하기";
+}
+
+/* sermon editor */
+function renderServiceSelect() {
+  const btn = $("svcBtn");
+  btn.textContent = svcChoice === SERVICE_OTHER ? "기타(직접 입력)" : (svcChoice || "예배 구분을 골라 주세요");
+  btn.classList.toggle("placeholder", !svcChoice);
+  const opts = SERVICE_TYPES.map(t => '<button type="button" class="svc-opt' + (t===svcChoice?" on":"") + '" role="option" data-svc="' + esc(t) + '">' + esc(t) + '</button>').join("")
+    + '<button type="button" class="svc-opt' + (svcChoice===SERVICE_OTHER?" on":"") + '" role="option" data-svc="' + SERVICE_OTHER + '">기타(직접 입력)</button>';
+  $("svcMenu").innerHTML = opts;
+  $("s-serviceOther").hidden = svcChoice !== SERVICE_OTHER;
+}
+function closeServiceMenu() {
+  $("svcMenu").hidden = true;
+  $("svcBtn").setAttribute("aria-expanded", "false");
+}
+function renderPointsEditor(points) {
+  const list = (points && points.length) ? points : [""];
+  $("sPoints").innerHTML = list.map((t, i) => '<div class="point-row">' +
+      '<span class="point-n">' + (i+1) + '.</span>' +
+      '<textarea class="ruled sm" rows="2" data-point="' + i + '" placeholder="' + (i+1) + '번째 대지와 내용을 적어 보세요">' + esc(t) + '</textarea>' +
+      '<button type="button" class="pass-del" data-point-del="' + i + '" aria-label="' + (i+1) + '번째 대지 삭제">삭제</button>' +
+    '</div>').join("");
+}
+function fillSermonForm() {
+  sermonFormHydrating = true;
+  sermonEditorHydrated = false;
+  const sm = getSermon(sermonDate);
+  $("sEditLabel").innerHTML = dateLabel(sermonDate);
+  svcChoice = sm.service || "";
+  if (svcChoice && svcChoice !== SERVICE_OTHER && !SERVICE_TYPES.includes(svcChoice)) {
+    sm.serviceOther = sm.serviceOther || svcChoice;
+    svcChoice = SERVICE_OTHER;
+  }
+  $("s-serviceOther").value = sm.serviceOther || "";
+  closeServiceMenu();
+  renderServiceSelect();
+  $("s-preacher").value = sm.preacher || "";
+  $("s-title").value = sm.title || "";
+  $("sChipKrv").classList.toggle("on", sm.showKrv !== false);
+  $("sChipKjv").classList.toggle("on", !!sm.showKjv);
+  $("s-summary").value = sm.summary || "";
+  renderPointsEditor(sm.points);
+  $("s-memorable").value = sm.memorable || "";
+  $("s-apply").value = sm.apply || "";
+  $("s-prayer").value = sm.prayer || "";
+  $("sEditActions").hidden = !hasSermon(sermonDate);
+  renderPrevApply();
+  $("sEditApplyCheck").innerHTML = applyCheckHtml(sermonDate, "sEditApplyCb");
+  sermonEditorHydrated = true;
+  sermonFormHydrating = false;
+  renderSermonPassage();
+}
+function gatherSermonForm() {
+  const sm = getSermon(sermonDate);
+  sm.service = svcChoice || "";
+  sm.serviceOther = svcChoice === SERVICE_OTHER ? $("s-serviceOther").value : "";
+  sm.preacher = $("s-preacher").value;
+  sm.title = $("s-title").value;
+  sm.showKrv = $("sChipKrv").classList.contains("on");
+  sm.showKjv = $("sChipKjv").classList.contains("on");
+  sm.summary = $("s-summary").value;
+  sm.points = qsa("#sPoints [data-point]").map(t => t.value);
+  sm.memorable = $("s-memorable").value;
+  sm.apply = $("s-apply").value;
+  sm.prayer = $("s-prayer").value;
+  return sm;
+}
+function sermonEditorCanSave() {
+  return !suppressSave && !sermonFormHydrating && sermonEditorHydrated && view === "sermon-edit";
+}
+function autosaveSermon() {
+  if (!sermonEditorCanSave()) return;
+  putSermon(sermonDate, gatherSermonForm());
+  $("sSaveDot").textContent = "저장됨";
+  clearTimeout(autosaveSermon._t);
+  autosaveSermon._t = setTimeout(() => { if ($("sSaveDot").textContent === "저장됨") $("sSaveDot").textContent = ""; }, 1200);
+}
+function scheduleSermonSaveConfirm() {
+  clearTimeout(scheduleSermonSaveConfirm._t);
+  scheduleSermonSaveConfirm._t = setTimeout(() => {
+    if (!sermonEditorCanSave()) return;
+    autosaveSermon();
+    toast("저장되었습니다", 1500);
+  }, 1500);
+}
+function maybeSaveSermonEditor() {
+  if (!sermonEditorCanSave()) return;
+  putSermon(sermonDate, gatherSermonForm());
+}
+async function renderSermonPassage() {
+  const sm = (view === "sermon-edit" && sermonEditorHydrated) ? gatherSermonForm() : getSermon(sermonDate);
+  const box = $("sPassageBlocks"), attr = $("sAttrLine"), load = $("sBibleLoad");
+  const ps = sermonPassages(sm);
+  if (!ps.length) {
+    box.classList.remove("has-passages");
+    box.innerHTML = '<div class="passage empty">아래 ‘+ 본문 추가’를 누르면 성경 글이 여기에 나타나요.</div>';
+    attr.classList.add("hidden");
+    return;
+  }
+  box.classList.add("has-passages");
+  const needKrv = sm.showKrv !== false, needKjv = !!sm.showKjv;
+  try {
+    load.hidden = false;
+    if (needKrv) await loadBible("krv");
+    if (needKjv) await loadBible("kjv");
+  } catch (err) {
+    load.hidden = true;
+    box.innerHTML = '<div class="passage empty">성경 글을 불러오지 못했어요. 파일을 함께 올렸는지 확인해 주세요.</div>';
+    return;
+  }
+  load.hidden = true;
+  const both = needKrv && needKjv;
+  box.innerHTML = ps.map((p, pi) => {
+    const rows = p.verses.map(v => verseRowHtml(null, p.book, p.chapter, v, needKrv, needKjv, both, false)).join("");
+    return '<div class="pass-block" data-pi="' + pi + '">' +
+      '<div class="pass-head">' +
+        '<div class="line pass-ref" data-sedit="' + pi + '">' + esc(formatPassageRef(p)) + '</div>' +
+        '<button type="button" class="pass-edit" data-sedit="' + pi + '">바꾸기</button>' +
+        '<button type="button" class="pass-del" data-sdel="' + pi + '">삭제</button>' +
+      '</div>' +
+      '<div class="passage">' + (rows || '<div class="passage empty">이 범위에 해당하는 구절을 찾지 못했어요.</div>') + '</div>' +
+    '</div>';
+  }).join("");
+  const parts = [];
+  if (needKrv) parts.push("성경전서 개역한글판, 대한성서공회 1961");
+  if (needKjv) parts.push("King James Version");
+  attr.textContent = parts.join("  ·  ");
+  attr.classList.toggle("hidden", !parts.length);
+}
+
+/* sermon read */
+async function renderSermonView() {
+  const iso = sermonDate;
+  $("sReadLabel").innerHTML = dateLabel(iso);
+  const box = $("sReadBody");
+  if (!hasSermon(iso)) {
+    box.innerHTML = '<div class="day-empty">' +
+      '<p>이 날에는 아직 설교 기록이 없어요.</p>' +
+      '<button type="button" class="btn-write" id="btnWriteSermonThis">' + sermonWriteLabel(iso) + '</button>' +
+    '</div>';
+    return;
+  }
+  const sm = getSermon(iso);
+  try {
+    if (sm.showKrv !== false) await loadBible("krv");
+    if (sm.showKjv) await loadBible("kjv");
+  } catch (err) {}
+  if (view !== "sermon-read" || sermonDate !== iso) return;
+  const needKrv = sm.showKrv !== false, needKjv = !!sm.showKjv, both = needKrv && needKjv;
+  const ps = sermonPassages(sm);
+  let passage = "";
+  if (ps.length) {
+    const parts = [];
+    if (needKrv) parts.push("성경전서 개역한글판, 대한성서공회 1961");
+    if (needKjv) parts.push("King James Version");
+    passage = ps.map(p => {
+      const rows = p.verses.map(v => verseRowHtml(null, p.book, p.chapter, v, needKrv, needKjv, both, false)).join("");
+      return '<div class="d-ref" style="font-size:18px;margin:8px 0 6px">' + esc(formatPassageRef(p)) + '</div>' +
+        '<div class="passage">' + rows + '</div>';
+    }).join("") + '<p class="attr">' + esc(parts.join("  ·  ")) + '</p>';
+  }
+  const empty = '<span style="color:#6b5c4c">아직 적지 않았어요.</span>';
+  const field = (label, text) => '<section>' +
+    '<p class="sec-label">' + label + '</p>' +
+    '<div class="ruled ' + (text && text.length>40?"md":"sm") + '">' + (text ? esc(text) : empty) + '</div>' +
+  '</section>';
+  const pts = (sm.points||[]).map(t => (t||"").trim());
+  const ptsHtml = pts.some(Boolean) ? pts.map((t, i) => t ? '<div class="point-view"><span class="point-n">' + (i+1) + '.</span><div class="ruled sm">' + esc(t) + '</div></div>' : "").join("")
+    : '<div class="ruled sm">' + empty + '</div>';
+  const svc = sermonServiceLabel(sm);
+  const prayer = (sm.prayer||"").trim();
+  box.innerHTML =
+    '<div class="day-tools">' +
+      '<button type="button" class="btn-write ghost" id="btnEditSermonThis">이 날 설교 고치기</button>' +
+      '<button type="button" class="btn-write ghost danger" id="btnDeleteSermonThis">이 날 설교 지우기</button></div>' +
+    '<section>' +
+      '<div class="sermon-head-row"><span class="sec-label" style="margin:0">예배 구분</span>' + (svc ? '<span class="sermon-badge" id="sViewService">' + esc(svc) + '</span>' : '<span style="color:#6b5c4c;font-size:15px">아직 고르지 않았어요.</span>') + '</div>' +
+      '<p class="sermon-view-title">' + ((sm.title||"").trim() ? esc(sm.title.trim()) : '<span style="color:#6b5c4c">제목 없음</span>') + '</p>' +
+      '<p class="sermon-view-preacher">' + ((sm.preacher||"").trim() ? '설교 · ' + esc(sm.preacher.trim()) : "") + '</p>' +
+    '</section>' +
+    '<section>' +
+      '<p class="sec-label">설교 본문</p>' +
+      (passage || '<div class="d-ref" style="font-size:18px;margin:0 0 6px">본문 없음</div>') +
+    '</section>' +
+    '<section>' +
+      '<div class="apply-head"><p class="sec-label">한 줄 요약</p>' + calendarReminderHtml(iso) + '</div>' +
+      '<div class="ruled sm">' + ((sm.summary||"").trim() ? esc((sm.summary||"").trim()) : empty) + '</div>' +
+    '</section>' +
+    '<section>' +
+      '<p class="sec-label">대지별 설교 노트</p>' +
+      ptsHtml +
+    '</section>' +
+    field("마음에 남는 말씀", (sm.memorable||"").trim()) +
+    '<section>' +
+      '<div class="apply-head"><p class="sec-label">적용점</p>' + applyCheckHtml(iso, "sViewApplyCheck") + '</div>' +
+      '<div class="ruled sm">' + ((sm.apply||"").trim() ? esc((sm.apply||"").trim()) : empty) + '</div>' +
+    '</section>' +
+    '<section>' +
+      '<div class="pray-head"><p class="sec-label">기도</p><button type="button" class="btn-to-pray" id="sViewToPray">기도 탭에 추가</button></div>' +
+      '<div class="ruled sm">' + (prayer ? esc(prayer) : empty) + '</div>' +
+    '</section>';
+}
+
+/* sermon navigation */
+function setSermonDate(iso) {
+  maybeSaveSermonEditor();
+  sermonDate = iso;
+  const { y, m } = parseISO(iso);
+  serYear = y; serMonth = m;
+}
+function showSermonCalendar() {
+  maybeSaveSermonEditor();
+  setView("sermon");
+}
+function openSermonDay(iso) {
+  setSermonDate(iso);
+  setView("sermon-read");
+}
+function openSermonEditor(iso) {
+  setSermonDate(iso);
+  setView("sermon-edit");
+}
+function askSermonDeleteConfirm() {
+  return new Promise(resolve => {
+    $("confirmTitle").textContent = "이 날 설교를 지울까요?";
+    $("confirmBody").textContent = "이 날 설교 기록이 지워지고, 되돌릴 수 없어요.";
+    $("confirmLayer").hidden = false;
+    const finish = (ok) => {
+      $("confirmYes").onclick = null;
+      $("confirmNo").onclick = null;
+      $("confirmLayer").onclick = null;
+      $("confirmLayer").hidden = true;
+      resolve(ok);
+    };
+    $("confirmYes").onclick = () => finish(true);
+    $("confirmNo").onclick = () => finish(false);
+    $("confirmLayer").onclick = ev => { if (ev.target.id === "confirmLayer") finish(false); };
+  });
+}
+async function requestDeleteSermon(iso) {
+  const target = iso || sermonDate;
+  if (!hasSermon(target)) return false;
+  const ok = await askSermonDeleteConfirm();
+  if (!ok) return false;
+  deleteSermon(target);
+  return true;
+}
+function deleteSermon(iso) {
+  suppressSave = true;
+  clearTimeout(autosaveSermon._t);
+  clearTimeout(scheduleSermonSaveConfirm._t);
+  sermonEditorHydrated = false;
+  if (data.sermons) delete data.sermons[iso];
+  pendingSermonDeletes.add(iso);
+  saveLocal();
+  scheduleCloud();
+  toast("설교 기록을 지웠어요.");
+  sermonDate = iso;
+  suppressSave = false;
+  setView("sermon");
+}
+function addSermonPrayer(text) {
+  const t = (text || "").trim();
+  if (!t) { toast("기도 칸에 적은 내용이 없어요."); return false; }
+  if (data.prayers.some(p => (p.text||"").trim() === t && !p.answered)) {
+    toast("이미 기도 탭에 있는 제목이에요.");
+    return false;
+  }
+  data.prayers.unshift({
+    id: uidId(), text: t, createdAt: todayISO(), answered: false, answeredAt: null,
+    updatedAt: new Date().toISOString(), source: "sermon", sourceDate: sermonDate
+  });
+  saveLocal(); scheduleCloud();
+  toast("기도 탭에 추가했어요 ·", 5000, { label: "기도 탭 보기", onClick: () => setView("pray") });
+  return true;
+}
+
+
+/* ===== 설교 기억하기 ===== */
+function sermonDatesDesc() {
+  return Object.keys(data.sermons || {}).filter(k => hasSermon(k)).sort().reverse();
+}
+function daysBetween(a, b) {
+  const pa = parseISO(a).date, pb = parseISO(b).date;
+  return Math.round((pb - pa) / 86400000);
+}
+function shortDate(iso) {
+  const { m, d, dow } = parseISO(iso);
+  return m + "월 " + d + "일 " + DOW[dow] + "요일";
+}
+/* 이번 주 말씀: 가장 최근 설교 날짜 ~ 그 날짜 다음(또는 당일) 토요일 */
+function weeklySermonDate() {
+  const today = todayISO();
+  const latest = sermonDatesDesc().find(d => d <= today);
+  if (!latest) return null;
+  const dow = parseISO(latest).dow; // 0=일 … 6=토
+  const end = addDays(latest, (6 - dow + 7) % 7);
+  return (today >= latest && today <= end) ? latest : null;
+}
+function weeklyCardHtml(iso) {
+  const sm = getSermon(iso);
+  const svc = sermonServiceLabel(sm);
+  const summary = (sm.summary||"").trim();
+  const memo = (sm.memorable||"").trim();
+  return '<div class="scard weekly-card" data-open-sermon="' + iso + '">' +
+    '<div class="scard-main" data-open-sermon="' + iso + '">' +
+    '<p class="scard-kicker"><span>이번 주 말씀</span><span>· ' + shortDate(iso) + '</span>' + (svc ? '<span class="sermon-badge">' + esc(svc) + '</span>' : "") + '</p>' +
+    '<p class="scard-title">' + ((sm.title||"").trim() ? esc(sm.title.trim()) : "제목 없음") + '</p>' +
+    (summary ? '<p class="scard-line"><span class="k">한 줄 요약</span>' + esc(summary) + '</p>' : "") +
+    (memo ? '<p class="scard-line"><span class="k">마음에 남는 말씀</span>' + esc(memo) + '</p>' : "") +
+    '</div></div>';
+}
+/* 다시 꺼내 보기: 7·30·90일 전 ±3일 중 가장 가까운 설교 */
+const REVIEW_GAPS = [{ key:"d7", days:7, label:"1주 전" }, { key:"d30", days:30, label:"1달 전" }, { key:"d90", days:90, label:"3달 전" }];
+function reviewItems() {
+  const today = todayISO();
+  const dates = sermonDatesDesc().filter(d => d < today);
+  const out = [];
+  REVIEW_GAPS.forEach(g => {
+    const target = addDays(today, -g.days);
+    let best = null, bestDiff = 99;
+    dates.forEach(d => {
+      const diff = Math.abs(daysBetween(target, d));
+      if (diff <= 3 && (diff < bestDiff || (diff === bestDiff && best && d > best))) { best = d; bestDiff = diff; }
+    });
+    if (best && !getSermon(best).reviewed[g.key]) out.push({ key: g.key, label: g.label, iso: best });
+  });
+  return out;
+}
+function reviewCardsHtml() {
+  const items = reviewItems();
+  if (!items.length) return "";
+  return '<div class="scard review-card compact"><p class="scard-kicker"><span>다시 꺼내 보기</span></p>' +
+    items.map(it => {
+      const sm = getSermon(it.iso);
+      const svc = sermonServiceLabel(sm);
+      return '<div class="review-item" data-review-iso="' + it.iso + '">' +
+        '<div class="rv-body" data-open-sermon="' + it.iso + '">' +
+          '<p class="rv-line"><span class="k">' + it.label + ' · ' + shortDate(it.iso) + '</span>' + ((sm.title||"").trim() ? esc(sm.title.trim()) : "제목 없음") + (svc ? '<span class="sermon-badge">' + esc(svc) + '</span>' : "") + '</p>' +
+        '</div>' +
+        '<div class="rv-actions"><button type="button" class="btn-to-pray" data-reviewed="' + it.key + '" data-reviewed-iso="' + it.iso + '">다시 봤어요</button></div>' +
+      '</div>';
+    }).join('<div class="rv-sep"></div>') +
+  '</div>';
+}
+function renderSermonCards() {
+  const wk = weeklySermonDate();
+  const todayBox = $("todaySermonCards");
+  if (todayBox) todayBox.innerHTML = wk ? weeklyCardHtml(wk) : "";
+  const sBox = $("sermonReviewCards");
+  if (sBox) sBox.innerHTML = reviewCardsHtml();
+}
+function markReviewed(iso, key) {
+  if (!hasSermon(iso) || !["d7","d30","d90"].includes(key)) return;
+  const sm = getSermon(iso);
+  sm.reviewed = { ...sm.reviewed, [key]: true };
+  sm.updatedAt = new Date().toISOString();
+  data.sermons[iso] = sm;
+  saveLocal(); scheduleCloud();
+  renderSermonCards();
+  if (reviewPopupOpen) {
+    if (!reviewItems().length) closeReviewPopup();
+    else renderReviewPopup();
+  }
+  toast("다시 봤어요로 표시했어요.", 1500);
+}
+function applyCheckHtml(iso, id) {
+  const done = getSermon(iso).appliedDone;
+  return '<label class="apply-check' + (done ? " on" : "") + '"><input type="checkbox" data-apply-iso="' + iso + '"' + (id ? ' id="' + id + '"' : "") + (done ? " checked" : "") + '> 이번 주에 실천했어요</label>';
+}
+function setAppliedDone(iso, done) {
+  if (!hasSermon(iso)) return;
+  if (view === "sermon-edit" && sermonDate === iso) maybeSaveSermonEditor();
+  const sm = getSermon(iso);
+  sm.appliedDone = !!done;
+  sm.updatedAt = new Date().toISOString();
+  data.sermons[iso] = sm;
+  saveLocal(); scheduleCloud();
+  qsa('[data-apply-iso="' + iso + '"]').forEach(cb => {
+    cb.checked = !!done;
+    const lab = cb.closest(".apply-check");
+    if (lab) lab.classList.toggle("on", !!done);
+  });
+}
+function previousSermonDate(iso) {
+  return sermonDatesDesc().find(d => d < iso) || null;
+}
+function renderPrevApply() {
+  const box = $("sPrevApply");
+  if (!box) return;
+  const prev = previousSermonDate(sermonDate);
+  if (!prev) { box.innerHTML = ""; return; }
+  const sm = getSermon(prev);
+  const apply = (sm.apply||"").trim();
+  const svc = sermonServiceLabel(sm);
+  box.innerHTML = '<div class="prev-apply">' +
+    '<p class="scard-kicker"><span>지난주 적용점 돌아보기</span><span class="pa-date">· ' + shortDate(prev) + (svc ? " · " + esc(svc) : "") + '</span></p>' +
+    ((sm.title||"").trim() ? '<p class="scard-line" style="margin:0 0 2px">' + esc(sm.title.trim()) + '</p>' : "") +
+    '<p class="pa-text">' + (apply ? esc(apply) : '<span style="color:#6b5c4c">지난 설교에 적용점을 적지 않았어요.</span>') + '</p>' +
+    applyCheckHtml(prev, "prevApplyCheck") +
+  '</div>';
+}
+function onSermonCardClick(ev) {
+  const rv = ev.target.closest("[data-reviewed]");
+  if (rv) { markReviewed(rv.dataset.reviewedIso, rv.dataset.reviewed); return; }
+  if (ev.target.closest(".apply-check")) return;
+  const op = ev.target.closest("[data-open-sermon]");
+  if (op && op.dataset.openSermon) openSermonDay(op.dataset.openSermon);
+}
+
+/* ===== 다시 꺼내 보기 팝업: 하루에 한 번, 이 브라우저에만 기록 ===== */
+const REVIEW_POPUP_KEY = "dailybread-review-popup-shown";
+let reviewPopupOpen = false;
+function reviewPopupShownToday() {
+  try { return localStorage.getItem(REVIEW_POPUP_KEY) === todayISO(); } catch (e) { return false; }
+}
+function markReviewPopupShown() {
+  try { localStorage.setItem(REVIEW_POPUP_KEY, todayISO()); } catch (e) {}
+}
+function reviewPopupItemHtml(it) {
+  const sm = getSermon(it.iso);
+  const svc = sermonServiceLabel(sm);
+  const summary = (sm.summary||"").trim();
+  const memo = (sm.memorable||"").trim();
+  const apply = (sm.apply||"").trim();
+  return '<div class="review-pop-item" data-review-iso="' + it.iso + '" data-review-key="' + it.key + '">' +
+    '<p class="scard-kicker"><span>' + it.label + ' 설교</span><span>· ' + shortDate(it.iso) + '</span>' + (svc ? '<span class="sermon-badge">' + esc(svc) + '</span>' : "") + '</p>' +
+    '<p class="scard-title">' + ((sm.title||"").trim() ? esc(sm.title.trim()) : "제목 없음") + '</p>' +
+    (summary ? '<p class="scard-line"><span class="k">한 줄 요약</span>' + esc(summary) + '</p>' : "") +
+    (memo ? '<p class="scard-line"><span class="k">마음에 남는 말씀</span>' + esc(memo) + '</p>' : "") +
+    (apply ? '<p class="scard-line"><span class="k">적용점</span>' + esc(apply) + '</p>' : "") +
+    '<div class="review-pop-actions">' +
+      '<button type="button" class="review-pop-link" data-review-open="' + it.iso + '">설교 노트 보기</button>' +
+      '<button type="button" class="btn-to-pray" data-reviewed="' + it.key + '" data-reviewed-iso="' + it.iso + '">다시 봤어요</button>' +
+    '</div>' +
+  '</div>';
+}
+function renderReviewPopup() {
+  const body = $("reviewPopBody");
+  if (body) body.innerHTML = reviewItems().map(reviewPopupItemHtml).join("");
+}
+function openReviewPopup() {
+  const layer = $("reviewLayer");
+  if (!layer) return;
+  renderReviewPopup();
+  layer.hidden = false;
+  reviewPopupOpen = true;
+  document.body.classList.add("review-pop-open");
+  markReviewPopupShown();
+}
+function closeReviewPopup() {
+  const layer = $("reviewLayer");
+  if (layer) layer.hidden = true;
+  reviewPopupOpen = false;
+  document.body.classList.remove("review-pop-open");
+}
+/* 사이트를 열었을 때(또는 로그인 후 클라우드 설교가 들어왔을 때) 한 번만 확인 */
+function maybeShowReviewPopup() {
+  if (reviewPopupOpen) {
+    if (!reviewItems().length) closeReviewPopup();
+    else renderReviewPopup();
+    return;
+  }
+  if (reviewPopupShownToday()) return;
+  if (!$("confirmLayer").hidden) return;
+  if (view === "today-edit" || view === "sermon-edit") return;
+  if (!reviewItems().length) return;
+  openReviewPopup();
+}
+function setupReviewPopup() {
+  const layer = $("reviewLayer");
+  if (!layer) return;
+  $("reviewPopClose").onclick = () => closeReviewPopup();
+  $("reviewPopLater").onclick = () => closeReviewPopup();
+  layer.addEventListener("click", ev => { if (ev.target === layer) closeReviewPopup(); });
+  $("reviewPopBody").addEventListener("click", ev => {
+    const rv = ev.target.closest("[data-reviewed]");
+    if (rv) { markReviewed(rv.dataset.reviewedIso, rv.dataset.reviewed); return; }
+    const op = ev.target.closest("[data-review-open]");
+    if (op && op.dataset.reviewOpen) { closeReviewPopup(); openSermonDay(op.dataset.reviewOpen); }
+  });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && reviewPopupOpen) closeReviewPopup(); });
+}
+
+/* ===== 캘린더에 알림 추가 (링크만 생성) ===== */
+const SITE_URL = "https://bettylee0531.github.io/dailybread/";
+let remindDow = {}; // iso -> 요일(1=월 … 6=토)
+function remindDateFor(iso, dow) {
+  const cur = parseISO(iso).dow;
+  let diff = (dow - cur + 7) % 7;
+  if (diff === 0) diff = 7; // 같은 요일이면 다음 주 그 요일
+  return addDays(iso, diff);
+}
+function compactDate(iso) { return iso.replace(/-/g, ""); }
+function firstSummarySnippet(summary) {
+  const t = (summary || "").trim();
+  if (!t) return "";
+  const line = t.split(/\n/)[0].trim();
+  return line.length > 20 ? line.slice(0, 20).trim() + "…" : line;
+}
+function calendarReminderUrl(iso, dow) {
+  const sm = getSermon(iso);
+  const day = remindDateFor(iso, dow || 3);
+  const d = compactDate(day);
+  const snip = firstSummarySnippet(sm.summary);
+  const text = "이번 주 말씀" + (snip ? ": " + snip : "");
+  const svc = sermonServiceLabel(sm);
+  const lines = [];
+  if (svc) lines.push("예배 구분: " + svc);
+  if ((sm.title||"").trim()) lines.push("설교 제목: " + sm.title.trim());
+  if ((sm.summary||"").trim()) lines.push("한 줄 요약: " + sm.summary.trim());
+  if ((sm.memorable||"").trim()) lines.push("마음에 남는 말씀: " + sm.memorable.trim());
+  if ((sm.apply||"").trim()) lines.push("적용점: " + sm.apply.trim());
+  lines.push("", SITE_URL);
+  const q = new URLSearchParams();
+  q.set("action", "TEMPLATE");
+  q.set("text", text);
+  q.set("details", lines.join("\n"));
+  q.set("dates", d + "T080000/" + d + "T081500");
+  q.set("ctz", "Asia/Seoul");
+  return "https://calendar.google.com/calendar/render?" + q.toString();
+}
+function calendarReminderHtml(iso) {
+  const dow = remindDow[iso] || 3;
+  const opts = [1,2,3,4,5,6].map(n => '<option value="' + n + '"' + (n===dow ? " selected" : "") + '>' + DOW[n] + '요일</option>').join("");
+  return '<div class="cal-remind">' +
+    '<a class="btn-cal" id="sCalRemind" target="_blank" rel="noopener noreferrer" href="' + esc(calendarReminderUrl(iso, dow)) + '">📅 캘린더에 알림 추가</a>' +
+    '<span class="dow-lab">알림 요일</span>' +
+    '<select id="sRemindDow" aria-label="알림 요일" data-iso="' + iso + '">' + opts + '</select>' +
+    '<span class="dow-lab" id="sRemindWhen">' + shortDate(remindDateFor(iso, dow)) + ' 오전 8:00</span>' +
+  '</div>';
+}
 /* ===== navigation / render ===== */
 function tabKey(name) {
   if (name === "today" || name === "today-cal" || name === "today-read" || name === "today-edit") return "today";
+  if (name === "sermon" || name === "sermon-cal" || name === "sermon-read" || name === "sermon-edit") return "sermon";
   if (name === "read") return "bible";
   return name;
 }
@@ -2369,6 +3433,13 @@ function setView(name) {
   if (name !== "search") closeSearchMode(false);
   if (name === "today-cal") name = "today";
   if (name === "collect") collectSel = null;
+  if (view === "sermon-edit" && name !== "sermon-edit") maybeSaveSermonEditor();
+  if (name !== "sermon-edit") {
+    sermonEditorHydrated = false;
+    sermonFormHydrating = false;
+    clearTimeout(scheduleSermonSaveConfirm._t);
+    closeServiceMenu();
+  }
   if (name !== "today-edit") {
     editorHydrated = false;
     formHydrating = false;
@@ -2383,7 +3454,7 @@ function setView(name) {
   render();
 }
 function render() {
-  if (view === "today" || view === "today-cal") { renderCalendar(); renderStreak(); }
+  if (view === "today" || view === "today-cal") { renderCalendar(); renderStreak(); renderSermonCards(); }
   if (view === "today-edit") fillTodayForm();
   if (view === "today-read") renderDayView();
   if (view === "collect") renderCollect();
@@ -2391,6 +3462,9 @@ function render() {
   if (view === "verse") renderVerses();
   if (view === "bible" || view === "read") renderBible();
   if (view === "search") renderSearch($("searchBox").value);
+  if (view === "sermon" || view === "sermon-cal") { renderSermonCalendar(); renderSermonCards(); }
+  if (view === "sermon-read") renderSermonView();
+  if (view === "sermon-edit") fillSermonForm();
 }
 function maybeSaveEditor() {
   if (!editorCanSave()) return;
@@ -2552,6 +3626,7 @@ function closeSearchMode(reset) {
 qsa(".tab").forEach(t => t.addEventListener("click", ev => {
   ev.preventDefault();
   if (t.dataset.tab === "today") showCalendar();
+  else if (t.dataset.tab === "sermon") showSermonCalendar();
   else setView(t.dataset.tab);
 }));
 $("logoBtn").onclick = () => showCalendar();
@@ -2796,6 +3871,8 @@ $("colFilters").addEventListener("click", ev => {
   renderCollect();
 });
 $("colDetail").addEventListener("click", ev => {
+  const openS = ev.target.closest("[data-open-sermon]");
+  if (openS && openS.dataset.openSermon) { openSermonDay(openS.dataset.openSermon); return; }
   const openBtn = ev.target.closest("[data-open-day]");
   if (openBtn && openBtn.dataset.openDay) { openDay(openBtn.dataset.openDay); return; }
   if (ev.target.id === "openDayBtn" && collectSel) { openDay(collectSel); return; }
@@ -2871,6 +3948,7 @@ $("searchBox").addEventListener("input", () => {
 });
 $("searchHits").addEventListener("click", ev => {
   const hit = ev.target.closest(".hit");
+  if (hit && hit.dataset.type === "sermon" && hit.dataset.iso) { openSermonDay(hit.dataset.iso); return; }
   if (hit && hit.dataset.iso && hit.dataset.type !== "pray") goToDate(hit.dataset.iso);
 });
 
@@ -2881,10 +3959,140 @@ document.addEventListener("keydown", ev => {
   if (ev.key === "Escape") closePicker();
 });
 
+/* ===== sermon events ===== */
+$("sCalPrev").onclick = () => { serMonth--; if (serMonth<1){serMonth=12;serYear--;} renderSermonCalendar(); };
+$("sCalNext").onclick = () => { serMonth++; if (serMonth>12){serMonth=1;serYear++;} renderSermonCalendar(); };
+$("sCalToday").onclick = () => { const t = parseISO(todayISO()); serYear = t.y; serMonth = t.m; renderSermonCalendar(); };
+$("btnWriteSermonToday").onclick = () => openSermonEditor(todayISO());
+$("sermonCalGrid").addEventListener("click", ev => {
+  const day = ev.target.closest("[data-iso]");
+  if (day) openSermonDay(day.dataset.iso);
+});
+$("sReadBackCal").onclick = () => showSermonCalendar();
+$("sEditBackCal").onclick = () => showSermonCalendar();
+$("sReadPrev").onclick = () => openSermonDay(addDays(sermonDate, -1));
+$("sReadNext").onclick = () => openSermonDay(addDays(sermonDate, 1));
+$("sPrevDay").onclick = () => openSermonEditor(addDays(sermonDate, -1));
+$("sNextDay").onclick = () => openSermonEditor(addDays(sermonDate, 1));
+$("sJumpToday").onclick = () => openSermonEditor(todayISO());
+$("sReadBody").addEventListener("click", ev => {
+  if (ev.target.id === "btnWriteSermonThis" || ev.target.id === "btnEditSermonThis") openSermonEditor(sermonDate);
+  if (ev.target.id === "btnDeleteSermonThis") requestDeleteSermon(sermonDate);
+  if (ev.target.id === "sViewToPray") addSermonPrayer(getSermon(sermonDate).prayer);
+});
+$("btnDeleteSermonEdit").onclick = () => requestDeleteSermon(sermonDate);
+$("sBtnToPray").onclick = () => { autosaveSermon(); addSermonPrayer($("s-prayer").value); };
+
+$("svcBtn").onclick = ev => {
+  ev.stopPropagation();
+  const open = $("svcMenu").hidden;
+  $("svcMenu").hidden = !open;
+  $("svcBtn").setAttribute("aria-expanded", open ? "true" : "false");
+};
+$("svcMenu").addEventListener("click", ev => {
+  const opt = ev.target.closest("[data-svc]");
+  if (!opt) return;
+  svcChoice = opt.dataset.svc;
+  renderServiceSelect();
+  closeServiceMenu();
+  autosaveSermon(); scheduleSermonSaveConfirm();
+  if (svcChoice === SERVICE_OTHER) $("s-serviceOther").focus();
+});
+document.addEventListener("click", ev => {
+  if (!ev.target.closest("#svcWrap")) closeServiceMenu();
+});
+
+["s-serviceOther","s-preacher","s-title","s-summary","s-memorable","s-apply","s-prayer"].forEach(id => {
+  $(id).addEventListener("input", () => { autosaveSermon(); scheduleSermonSaveConfirm(); });
+});
+$("sPoints").addEventListener("input", ev => {
+  if (ev.target.matches("[data-point]")) { autosaveSermon(); scheduleSermonSaveConfirm(); }
+});
+$("sPoints").addEventListener("click", ev => {
+  const del = ev.target.closest("[data-point-del]");
+  if (!del) return;
+  const sm = gatherSermonForm();
+  const pts = [...sm.points];
+  pts.splice(+del.dataset.pointDel, 1);
+  sm.points = pts.length ? pts : [""];
+  putSermon(sermonDate, sm);
+  renderPointsEditor(sm.points);
+});
+$("sBtnAddPoint").onclick = () => {
+  const sm = gatherSermonForm();
+  sm.points = [...sm.points, ""];
+  if (sermonHasContent(sm)) putSermon(sermonDate, sm);
+  renderPointsEditor(sm.points);
+  const last = qsa("#sPoints [data-point]").pop();
+  if (last) last.focus();
+};
+
+$("sChipKrv").onclick = () => {
+  const sm = gatherSermonForm();
+  if (sm.showKrv && !sm.showKjv) sm.showKjv = true;
+  sm.showKrv = !sm.showKrv;
+  if (!sm.showKrv && !sm.showKjv) sm.showKjv = true;
+  putSermon(sermonDate, sm);
+  $("sChipKrv").classList.toggle("on", sm.showKrv !== false);
+  $("sChipKjv").classList.toggle("on", !!sm.showKjv);
+  renderSermonPassage();
+};
+$("sChipKjv").onclick = () => {
+  const sm = gatherSermonForm();
+  sm.showKjv = !sm.showKjv;
+  if (!sm.showKrv && !sm.showKjv) sm.showKrv = true;
+  putSermon(sermonDate, sm);
+  $("sChipKrv").classList.toggle("on", sm.showKrv !== false);
+  $("sChipKjv").classList.toggle("on", !!sm.showKjv);
+  renderSermonPassage();
+};
+$("sBtnAddPassage").onclick = () => openPicker(null, "sermon");
+$("sPassageBlocks").addEventListener("click", ev => {
+  const del = ev.target.closest("[data-sdel]");
+  const edit = ev.target.closest("[data-sedit]");
+  if (del) {
+    ev.preventDefault();
+    const sm = gatherSermonForm();
+    const ps = sermonPassages(sm);
+    ps.splice(+del.dataset.sdel, 1);
+    sm.passages = ps;
+    putSermon(sermonDate, sm);
+    renderSermonPassage();
+    return;
+  }
+  if (edit) {
+    ev.preventDefault();
+    openPicker(+edit.dataset.sedit, "sermon");
+  }
+});
+
+["todaySermonCards","sermonReviewCards","sPrevApply"].forEach(id => { if ($(id)) $(id).addEventListener("click", onSermonCardClick); });
+document.addEventListener("change", ev => {
+  const cb = ev.target.closest && ev.target.closest("[data-apply-iso]");
+  if (cb) setAppliedDone(cb.dataset.applyIso, cb.checked);
+});
+$("sReadBody").addEventListener("click", ev => {
+  const op = ev.target.closest("[data-open-sermon]");
+});
+
+$("sReadBody").addEventListener("change", ev => {
+  const sel = ev.target.closest("#sRemindDow");
+  if (!sel) return;
+  const iso = sel.dataset.iso;
+  remindDow[iso] = +sel.value;
+  const a = $("sCalRemind");
+  if (a) a.href = calendarReminderUrl(iso, +sel.value);
+  const w = $("sRemindWhen");
+  if (w) w.textContent = shortDate(remindDateFor(iso, +sel.value)) + " 오전 8:00";
+});
+
 /* ===== boot ===== */
 function boot() {
   renderCalendar();
   renderStreak();
+  renderSermonCards();
+  setupReviewPopup();
+  maybeShowReviewPopup();
   loadBible("krv").catch(() => { const el=$("bibleLoad"); if (el) el.hidden = true; });
 }
 
@@ -2912,6 +4120,12 @@ window.__dailybread = {
   requestDeleteEntry, deleteEntry, askDeleteConfirm,
   renderPrayers, setPrayerAnswered, markPrayerAnswered, toast, hideToast,
   sortHighlights, toggleAllPickerVerses, scheduleSaveConfirm, renderCollect,
+  getSermon, putSermon, hasSermon, deleteSermon, requestDeleteSermon, openSermonDay, openSermonEditor, showSermonCalendar,
+  gatherSermonForm, fillSermonForm, sermonServiceLabel, addSermonPrayer, mergeSermons,
+  calendarReminderUrl, remindDateFor,
+  weeklySermonDate, reviewItems, markReviewed, maybeShowReviewPopup, closeReviewPopup, setAppliedDone, previousSermonDate, renderSermonCards,
+  get sermonDate() { return sermonDate; },
+  get pendingSermonDeletes() { return pendingSermonDeletes; },
   get collectFilter() { return collectFilter; },
   set collectFilter(v) { collectFilter = v; },
   get collectSel() { return collectSel; },
