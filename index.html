@@ -1111,6 +1111,24 @@ body.review-pop-open{overflow:hidden}
 .review-card.compact .sermon-badge{font-size:12px;padding:0 8px 1px;margin-left:6px}
 .review-card.compact .btn-to-pray{font-size:12px;padding:1px 9px}
 .review-card.compact .rv-sep{border-top:1px dashed rgba(160,120,90,.3);margin:5px 0}
+/* ===== 단일 설교 노트 ===== */
+.sermon-note{
+  display:block;width:100%;min-height:128px;max-height:704px;
+  overflow-x:hidden;resize:none;white-space:pre-wrap;
+  overflow-wrap:break-word;word-break:keep-all;
+  background-color:rgba(255,252,245,.55);
+  border:1px solid rgba(160,120,90,.28);border-radius:4px;
+  padding:0 10px;
+  scrollbar-width:thin;scrollbar-color:rgba(130,95,50,.65) rgba(160,120,90,.10);
+  overscroll-behavior:auto;
+}
+.sermon-note::-webkit-scrollbar{width:9px}
+.sermon-note::-webkit-scrollbar-track{background:rgba(160,120,90,.10);border-radius:4px}
+.sermon-note::-webkit-scrollbar-thumb{background:rgba(130,95,50,.60);border-radius:5px}
+#sViewNote{overflow-y:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:700px){
+  .sermon-note{max-height:384px;padding:0 8px}
+}
 </style>
 </head>
 <body data-view="today">
@@ -1400,9 +1418,8 @@ body.review-pop-open{overflow:hidden}
             <textarea class="ruled sm" id="s-summary" rows="2" placeholder="설교를 한 줄로 요약해 보세요"></textarea>
           </section>
           <section>
-            <p class="sec-label">대지별 설교 노트</p>
-            <div id="sPoints"></div>
-            <button type="button" class="btn-add-pass" id="sBtnAddPoint">+ 대지 추가</button>
+            <p class="sec-label" id="sNoteLabel">설교 노트</p>
+            <textarea class="ruled sermon-note" id="s-note" rows="4" aria-labelledby="sNoteLabel" placeholder="설교 내용을 자유롭게 적어 보세요"></textarea>
           </section>
           <section>
             <p class="sec-label">마음에 남는 말씀</p>
@@ -2396,7 +2413,7 @@ function renderCollectDetail() {
       const sm = getSermon(iso);
       const svc = sermonServiceLabel(sm);
       const refs = sermonRefs(sm);
-      const text = (sm.summary||"").trim() || (sm.points||[]).map(t => (t||"").trim()).find(Boolean) || "";
+      const text = (sm.summary||"").trim() || sermonNoteText(sm).trim();
       return '<div class="collect-item' + (iso===collectSel ? " sel" : "") + '" data-iso="' + iso + '">' +
         '<p class="d-date">' + collectDateLabel(iso) + '</p>' +
         '<p class="d-svc">예배 구분 · ' + (svc ? esc(svc) : "아직 고르지 않았어요.") + '</p>' +
@@ -2620,7 +2637,7 @@ function renderSearch(q) {
       if (!hasSermon(iso)) return;
       const sm = getSermon(iso);
       const ref = sermonRefs(sm) || "";
-      const fields = [sermonServiceLabel(sm), sm.serviceOther, sm.preacher, sm.title, ref, sm.summary, ...(sm.points||[]), sm.memorable, sm.apply, sm.prayer];
+      const fields = [sermonServiceLabel(sm), sm.serviceOther, sm.preacher, sm.title, ref, sm.summary, sermonNoteText(sm), sm.memorable, sm.apply, sm.prayer];
       const hit = fields.find(f => match(f));
       if (hit) hits.push({ type:"sermon", iso, ref: "설교" + ((sm.title||"").trim() ? " · " + sm.title.trim() : (ref ? " · " + ref : "")), text: hit, date: iso });
     });
@@ -2785,11 +2802,29 @@ function emptySermon() {
     updatedAt: null
   };
 }
+/* 예전 대지별 노트를 하나의 글로 합침. 읽기만 하고 저장하지 않음 */
+function legacySermonNote(sm) {
+  const pts = sm && Array.isArray(sm.points) ? sm.points : [];
+  return pts.map((t, i) => {
+    const text = String(t || "").trim();
+    return text ? (i + 1) + ". " + text : "";
+  }).filter(Boolean).join("\n\n");
+}
+/* 새 설교 노트가 있으면 그것을, 예전 설교는 대지별 노트를 합쳐서 보여줌.
+   note가 ""이면 사용자가 새 노트를 지운 것이므로 예전 내용을 다시 꺼내지 않음 */
+function sermonNoteText(sm) {
+  if (!sm) return "";
+  if (typeof sm.note === "string") return sm.note;
+  return legacySermonNote(sm);
+}
 function normalizeSermon(raw) {
   const src = raw || {};
   const sm = { ...emptySermon(), ...src };
   sm.passages = (Array.isArray(src.passages) ? src.passages : []).map(normalizePassage).filter(Boolean);
   sm.points = Array.isArray(src.points) ? src.points.map(x => String(x || "")) : ["", "", ""];
+  if (typeof src.note === "string") sm.note = src.note;
+  else if (src.note != null) sm.note = String(src.note);
+  else delete sm.note;
   ["service","serviceOther","preacher","title","summary","memorable","apply","prayer"].forEach(k => { sm[k] = String(sm[k] || ""); });
   sm.showKrv = sm.showKrv !== false;
   sm.showKjv = !!sm.showKjv;
@@ -2809,7 +2844,7 @@ function sermonHasWriting(sm) {
   if (!sm) return false;
   return !!((sm.service||"").trim() || (sm.serviceOther||"").trim() || (sm.preacher||"").trim() || (sm.title||"").trim() ||
     (sm.summary||"").trim() || (sm.memorable||"").trim() || (sm.apply||"").trim() || (sm.prayer||"").trim() ||
-    (sm.points||[]).some(t => (t||"").trim()));
+    sermonNoteText(sm).trim());
 }
 function sermonHasContent(sm) {
   if (!sm || sm.deleted) return false;
@@ -2827,16 +2862,24 @@ function putSermon(iso, sermon) {
   const prev = hasSermon(iso) ? normalizeSermon(data.sermons[iso]) : null;
   // Never blank or delete a saved sermon just because the form looks empty.
   if (!sermonHasContent(sm)) return;
+  // 기존 저장 방식에 새 필드가 없으면 이전에 저장된 새 노트를 유지
+  if (prev && typeof sm.note !== "string" && typeof prev.note === "string") sm.note = prev.note;
+  // 원래 대지별 노트는 백업으로 남겨 둠
+  if (prev && !sm.points.some(t => (t||"").trim()) && prev.points.some(t => (t||"").trim())) sm.points = [...prev.points];
   const TEXT = ["preacher","title","summary","memorable","apply","prayer"];
-  const textOf = (x) => TEXT.some(k => (x[k]||"").trim()) || (x.points||[]).some(t => (t||"").trim());
+  const textOf = (x) => TEXT.some(k => (x[k]||"").trim()) || !!sermonNoteText(x).trim();
   if (prev && sermonHasWriting(prev) && !sermonHasWriting(sm)) {
     ["service","serviceOther", ...TEXT].forEach(k => { sm[k] = prev[k]; });
     sm.points = [...prev.points];
+    sm.note = sermonNoteText(prev);
   } else if (prev && textOf(prev) && !textOf(sm)) {
     // 글 칸을 모두 비운 채 예배 구분만 남은 경우에도 기존 글을 빈 칸으로 덮지 않음
     TEXT.forEach(k => { sm[k] = prev[k]; });
     sm.points = [...prev.points];
+    sm.note = sermonNoteText(prev);
   }
+  // 저장할 때 예전 대지별 노트를 새 설교 노트 칸으로 옮김
+  if (typeof sm.note !== "string") sm.note = legacySermonNote(sm);
   pendingSermonDeletes.delete(iso);
   sm.updatedAt = new Date().toISOString();
   if (!data.sermons) data.sermons = {};
@@ -2905,13 +2948,21 @@ function closeServiceMenu() {
   $("svcMenu").hidden = true;
   $("svcBtn").setAttribute("aria-expanded", "false");
 }
-function renderPointsEditor(points) {
-  const list = (points && points.length) ? points : [""];
-  $("sPoints").innerHTML = list.map((t, i) => '<div class="point-row">' +
-      '<span class="point-n">' + (i+1) + '.</span>' +
-      '<textarea class="ruled sm" rows="2" data-point="' + i + '" placeholder="' + (i+1) + '번째 대지와 내용을 적어 보세요">' + esc(t) + '</textarea>' +
-      '<button type="button" class="pass-del" data-point-del="' + i + '" aria-label="' + (i+1) + '번째 대지 삭제">삭제</button>' +
-    '</div>').join("");
+function resizeSermonNote() {
+  const el = $("s-note");
+  if (!el || !el.getClientRects().length) return;
+  const top = el.scrollTop, x = window.scrollX, y = window.scrollY;
+  el.style.height = "auto";
+  const cs = getComputedStyle(el);
+  const borders = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+  const max = parseFloat(cs.maxHeight);
+  const min = parseFloat(cs.minHeight) || 128;
+  const wanted = el.scrollHeight + borders;
+  const height = Math.min(Math.max(wanted, min), max);
+  el.style.height = height + "px";
+  el.style.overflowY = wanted > max + 1 ? "auto" : "hidden";
+  if (wanted > max + 1) el.scrollTop = top;
+  if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
 }
 function fillSermonForm() {
   sermonFormHydrating = true;
@@ -2931,7 +2982,8 @@ function fillSermonForm() {
   $("sChipKrv").classList.toggle("on", sm.showKrv !== false);
   $("sChipKjv").classList.toggle("on", !!sm.showKjv);
   $("s-summary").value = sm.summary || "";
-  renderPointsEditor(sm.points);
+  $("s-note").value = sermonNoteText(sm);
+  resizeSermonNote();
   $("s-memorable").value = sm.memorable || "";
   $("s-apply").value = sm.apply || "";
   $("s-prayer").value = sm.prayer || "";
@@ -2951,7 +3003,10 @@ function gatherSermonForm() {
   sm.showKrv = $("sChipKrv").classList.contains("on");
   sm.showKjv = $("sChipKjv").classList.contains("on");
   sm.summary = $("s-summary").value;
-  sm.points = qsa("#sPoints [data-point]").map(t => t.value);
+  const noteVal = $("s-note").value;
+  // 예전 설교를 열기만 한 상태에서는 (클라우드 동기화 포함) 원래 데이터에 새 필드를 만들지 않음.
+  // 실제 저장은 putSermon에서 새 필드로 옮김.
+  if (typeof sm.note === "string" || noteVal !== sermonNoteText(sm)) sm.note = noteVal;
   sm.memorable = $("s-memorable").value;
   sm.apply = $("s-apply").value;
   sm.prayer = $("s-prayer").value;
@@ -3056,9 +3111,9 @@ async function renderSermonView() {
     '<p class="sec-label">' + label + '</p>' +
     '<div class="ruled ' + (text && text.length>40?"md":"sm") + '">' + (text ? esc(text) : empty) + '</div>' +
   '</section>';
-  const pts = (sm.points||[]).map(t => (t||"").trim());
-  const ptsHtml = pts.some(Boolean) ? pts.map((t, i) => t ? '<div class="point-view"><span class="point-n">' + (i+1) + '.</span><div class="ruled sm">' + esc(t) + '</div></div>' : "").join("")
-    : '<div class="ruled sm">' + empty + '</div>';
+  const note = sermonNoteText(sm);
+  const noteHtml = '<div class="ruled sm sermon-note" id="sViewNote" role="region" aria-label="설교 노트"' +
+    (note.trim() ? ' tabindex="0">' + esc(note.replace(/\s+$/, "")) : '>' + empty) + '</div>';
   const svc = sermonServiceLabel(sm);
   const prayer = (sm.prayer||"").trim();
   box.innerHTML =
@@ -3079,8 +3134,8 @@ async function renderSermonView() {
       '<div class="ruled sm">' + ((sm.summary||"").trim() ? esc((sm.summary||"").trim()) : empty) + '</div>' +
     '</section>' +
     '<section>' +
-      '<p class="sec-label">대지별 설교 노트</p>' +
-      ptsHtml +
+      '<p class="sec-label">설교 노트</p>' +
+      noteHtml +
     '</section>' +
     field("마음에 남는 말씀", (sm.memorable||"").trim()) +
     '<section>' +
@@ -4002,30 +4057,19 @@ document.addEventListener("click", ev => {
   if (!ev.target.closest("#svcWrap")) closeServiceMenu();
 });
 
-["s-serviceOther","s-preacher","s-title","s-summary","s-memorable","s-apply","s-prayer"].forEach(id => {
+["s-serviceOther","s-preacher","s-title","s-summary","s-note","s-memorable","s-apply","s-prayer"].forEach(id => {
   $(id).addEventListener("input", () => { autosaveSermon(); scheduleSermonSaveConfirm(); });
 });
-$("sPoints").addEventListener("input", ev => {
-  if (ev.target.matches("[data-point]")) { autosaveSermon(); scheduleSermonSaveConfirm(); }
+$("s-note").addEventListener("input", () => {
+  resizeSermonNote();
+  const el = $("s-note");
+  // 글 끝에 입력할 때 새 줄이 보이도록 아래로 이동
+  if (el.selectionStart === el.value.length && el.selectionEnd === el.value.length && el.scrollHeight > el.clientHeight) {
+    el.scrollTop = el.scrollHeight;
+  }
 });
-$("sPoints").addEventListener("click", ev => {
-  const del = ev.target.closest("[data-point-del]");
-  if (!del) return;
-  const sm = gatherSermonForm();
-  const pts = [...sm.points];
-  pts.splice(+del.dataset.pointDel, 1);
-  sm.points = pts.length ? pts : [""];
-  putSermon(sermonDate, sm);
-  renderPointsEditor(sm.points);
-});
-$("sBtnAddPoint").onclick = () => {
-  const sm = gatherSermonForm();
-  sm.points = [...sm.points, ""];
-  if (sermonHasContent(sm)) putSermon(sermonDate, sm);
-  renderPointsEditor(sm.points);
-  const last = qsa("#sPoints [data-point]").pop();
-  if (last) last.focus();
-};
+window.addEventListener("resize", resizeSermonNote);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(resizeSermonNote);
 
 $("sChipKrv").onclick = () => {
   const sm = gatherSermonForm();
