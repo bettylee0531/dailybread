@@ -1129,6 +1129,84 @@ body.review-pop-open{overflow:hidden}
 @media(max-width:700px){
   .sermon-note{max-height:384px;padding:0 8px}
 }
+
+/* ===== 묵상 기록 서식 · 본문 칠하기 ===== */
+.med-rich{display:block;width:100%;overflow-y:auto;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:break-word;outline:none;caret-color:#3a3026;cursor:text;box-sizing:border-box}
+.med-rich.md{height:96px}
+.med-rich.sm{height:64px}
+.med-rich:empty::before{content:attr(data-placeholder);color:#b5a894;pointer-events:none}
+.med-rich .hl-yellow,.vt .hl-yellow,.d-body .hl-yellow,.ruled .hl-yellow{background-color:rgba(255,211,51,.24)}
+.med-rich .hl-blue,.vt .hl-blue,.d-body .hl-blue,.ruled .hl-blue{background-color:rgba(78,158,222,.22)}
+.med-rich .hl-gray,.vt .hl-gray,.d-body .hl-gray,.ruled .hl-gray{background-color:rgba(160,153,142,.15)}
+.med-rich .hl-red,.vt .hl-red,.d-body .hl-red,.ruled .hl-red{background-color:rgba(240,125,125,.22)}
+.med-rich .hl-green,.vt .hl-green,.d-body .hl-green,.ruled .hl-green{background-color:rgba(100,190,115,.22)}
+.med-rich .tc-red,.vt .tc-red,.d-body .tc-red,.ruled .tc-red{color:#9e3028}
+.med-rich .tc-blue,.vt .tc-blue,.d-body .tc-blue,.ruled .tc-blue{color:#285680}
+.med-rich .tc-gray,.vt .tc-gray,.d-body .tc-gray,.ruled .tc-gray{color:#55514b}
+.med-rich .tc-green,.vt .tc-green,.d-body .tc-green,.ruled .tc-green{color:#2a6039}
+.med-rich span,.vt span{border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.day-read .ruled.med-view{white-space:pre-wrap}
+.paint-tools{display:flex;justify-content:flex-end;margin:0 0 6px}
+.paint-toggle{border:1px solid var(--btn-border);background:rgba(255,255,255,.45);border-radius:14px;padding:2px 10px;min-height:28px;font-size:14px;color:#3a3026;cursor:pointer}
+.paint-toggle.on{background:rgba(176,138,74,.22);border-color:rgba(130,95,50,.65)}
+.paint-toolbar{margin-top:0}
+.note-toolbar[hidden]{display:none}
+.paint-on .vt{-webkit-user-select:text;user-select:text;cursor:text}
+.paint-on .pv{cursor:text}
+/* ===== 설교 노트 형광펜 · 글자색 ===== */
+.sermon-note .hl-yellow,.note-swatch.hl-yellow{background-color:rgba(255,211,51,.24)}
+.sermon-note .hl-blue,.note-swatch.hl-blue{background-color:rgba(78,158,222,.22)}
+.sermon-note .hl-gray,.note-swatch.hl-gray{background-color:rgba(160,153,142,.15)}
+.sermon-note .hl-red,.note-swatch.hl-red{background-color:rgba(240,125,125,.22)}
+.sermon-note .hl-green,.note-swatch.hl-green{background-color:rgba(100,190,115,.22)}
+.sermon-note .tc-red,.note-swatch.tc-red{color:#9e3028}
+.sermon-note .tc-blue,.note-swatch.tc-blue{color:#285680}
+.sermon-note .tc-gray,.note-swatch.tc-gray{color:#55514b}
+.sermon-note .tc-green,.note-swatch.tc-green{color:#2a6039}
+.sermon-note span{border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#s-note{outline:none;caret-color:#3a3026;cursor:text;white-space:pre-wrap}
+#s-note:focus{border-color:rgba(130,95,50,.65)}
+#s-note:empty::before{content:attr(data-placeholder);color:#b5a894;pointer-events:none}
+#s-note::selection,#s-note *::selection{background:rgba(160,120,90,.22)}
+.note-toolbar{
+ display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;
+ margin:0 0 8px;padding:6px 8px;
+ border:1px solid rgba(160,120,90,.28);border-radius:4px;
+ background:rgba(255,252,245,.65);
+}
+.note-tool-group{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.note-tool-label{font-size:14px;color:#5a4e40;margin-right:2px;white-space:nowrap}
+.note-toolbar button{
+ display:inline-flex;align-items:center;justify-content:center;gap:4px;
+ border:1px solid var(--btn-border);background:rgba(255,255,255,.45);
+ border-radius:14px;padding:2px 8px;min-height:28px;
+ font-size:14px;line-height:1.3;color:#3a3026;cursor:pointer;
+ -webkit-text-stroke:0;user-select:none;-webkit-user-select:none;white-space:nowrap;
+}
+.note-toolbar button:hover{background:rgba(176,138,74,.14)}
+.note-toolbar button:focus-visible{outline:2px solid #7a5a3a;outline-offset:1px}
+.note-swatch{
+ display:inline-block;width:15px;height:15px;border-radius:3px;
+ border:1px solid rgba(100,80,60,.25);flex:0 0 auto;
+ line-height:15px;text-align:center;
+}
+.note-swatch.letter{width:auto;min-width:13px;height:auto;border:0;line-height:1;font-size:16px}
+.note-toolbar .note-clear{margin-left:auto}
+@media(min-width:701px){
+ .note-toolbar{gap:6px 10px}
+ .note-tool-group:first-of-type{flex:0 0 100%}
+ .note-tool-label{width:46px;flex:0 0 46px}
+}
+@media(max-width:700px){
+ .note-toolbar{gap:6px;padding:6px}
+ .note-tool-group{width:100%;flex-wrap:wrap;gap:4px}
+ .note-tool-label{width:100%;flex:0 0 100%;font-size:13px;line-height:1.3}
+ .note-toolbar button{padding:4px 1px;min-height:32px;font-size:12px;flex-direction:row;gap:2px}
+ .note-tool-group button{flex:1 1 0;min-width:48px}
+ .note-swatch{width:11px;height:11px}
+ .note-swatch.letter{width:auto;min-width:0;height:auto;font-size:14px}
+ .note-toolbar .note-clear{margin-left:auto;min-height:28px;padding:2px 10px}
+}
 </style>
 </head>
 <body data-view="today">
@@ -1194,6 +1272,25 @@ body.review-pop-open{overflow:hidden}
               <span class="tchip on" id="chipKrv" role="button" tabindex="0">개역한글</span>
               <span class="tchip" id="chipKjv" role="button" tabindex="0">KJV</span>
             </div>
+<div class="paint-tools"><button type="button" class="paint-toggle" id="mPaintToggle" aria-pressed="false">✏️ 칠하기</button></div>
+            <div class="note-toolbar paint-toolbar" id="mPaintToolbar" role="toolbar" aria-label="본문 칠하기" hidden>
+              <div class="note-tool-group" role="group" aria-label="형광펜">
+                <span class="note-tool-label">형광펜</span>
+                <button type="button" data-note-format="hl-yellow" aria-label="형광펜 노랑"><span class="note-swatch hl-yellow" aria-hidden="true"></span>노랑</button>
+                <button type="button" data-note-format="hl-blue" aria-label="형광펜 파랑"><span class="note-swatch hl-blue" aria-hidden="true"></span>파랑</button>
+                <button type="button" data-note-format="hl-gray" aria-label="형광펜 회색"><span class="note-swatch hl-gray" aria-hidden="true"></span>회색</button>
+                <button type="button" data-note-format="hl-red" aria-label="형광펜 빨강"><span class="note-swatch hl-red" aria-hidden="true"></span>빨강</button>
+                <button type="button" data-note-format="hl-green" aria-label="형광펜 초록"><span class="note-swatch hl-green" aria-hidden="true"></span>초록</button>
+              </div>
+              <div class="note-tool-group" role="group" aria-label="글자색">
+                <span class="note-tool-label">글자색</span>
+                <button type="button" data-note-format="tc-red" aria-label="글자색 빨강"><span class="note-swatch letter tc-red" aria-hidden="true">가</span>빨강</button>
+                <button type="button" data-note-format="tc-blue" aria-label="글자색 파랑"><span class="note-swatch letter tc-blue" aria-hidden="true">가</span>파랑</button>
+                <button type="button" data-note-format="tc-gray" aria-label="글자색 회색"><span class="note-swatch letter tc-gray" aria-hidden="true">가</span>회색</button>
+                <button type="button" data-note-format="tc-green" aria-label="글자색 초록"><span class="note-swatch letter tc-green" aria-hidden="true">가</span>초록</button>
+              </div>
+              <button type="button" class="note-clear" data-note-format="clear">서식 지우기</button>
+            </div>
             <div id="bibleLoad" hidden>성경 글을 불러오는 중이에요…</div>
             <div id="passageBlocks"></div>
             <button type="button" class="btn-add-pass" id="btnAddPassage">+ 본문 추가</button>
@@ -1204,28 +1301,46 @@ body.review-pop-open{overflow:hidden}
             <div id="highlightBox" class="passage empty" style="border:none;padding:4px 0">본문의 구절을 누르면 마음에 남는 구절에 담겨요.</div>
           </section>
           <section>
+            <div class="note-toolbar" id="mNoteToolbar" role="toolbar" aria-label="묵상 기록 서식">
+              <div class="note-tool-group" role="group" aria-label="형광펜">
+                <span class="note-tool-label">형광펜</span>
+                <button type="button" data-note-format="hl-yellow" aria-label="형광펜 노랑"><span class="note-swatch hl-yellow" aria-hidden="true"></span>노랑</button>
+                <button type="button" data-note-format="hl-blue" aria-label="형광펜 파랑"><span class="note-swatch hl-blue" aria-hidden="true"></span>파랑</button>
+                <button type="button" data-note-format="hl-gray" aria-label="형광펜 회색"><span class="note-swatch hl-gray" aria-hidden="true"></span>회색</button>
+                <button type="button" data-note-format="hl-red" aria-label="형광펜 빨강"><span class="note-swatch hl-red" aria-hidden="true"></span>빨강</button>
+                <button type="button" data-note-format="hl-green" aria-label="형광펜 초록"><span class="note-swatch hl-green" aria-hidden="true"></span>초록</button>
+              </div>
+              <div class="note-tool-group" role="group" aria-label="글자색">
+                <span class="note-tool-label">글자색</span>
+                <button type="button" data-note-format="tc-red" aria-label="글자색 빨강"><span class="note-swatch letter tc-red" aria-hidden="true">가</span>빨강</button>
+                <button type="button" data-note-format="tc-blue" aria-label="글자색 파랑"><span class="note-swatch letter tc-blue" aria-hidden="true">가</span>파랑</button>
+                <button type="button" data-note-format="tc-gray" aria-label="글자색 회색"><span class="note-swatch letter tc-gray" aria-hidden="true">가</span>회색</button>
+                <button type="button" data-note-format="tc-green" aria-label="글자색 초록"><span class="note-swatch letter tc-green" aria-hidden="true">가</span>초록</button>
+              </div>
+              <button type="button" class="note-clear" data-note-format="clear">서식 지우기</button>
+            </div>
             <p class="sec-label"><span class="sec-n">1.</span> 오늘 본문의 내용</p>
-            <textarea class="ruled md" id="f-summary" rows="3" placeholder="오늘 본문이 말하는 내용을 짧게 적어 보세요"></textarea>
+            <div class="ruled md med-rich" id="f-summary" contenteditable="true" role="textbox" aria-multiline="true" data-rich-kind="meditation" data-placeholder="오늘 본문이 말하는 내용을 짧게 적어 보세요" spellcheck="true"></div>
           </section>
           <section>
             <p class="sec-label"><span class="sec-n">2.</span> 주석에서 찾은 내용</p>
-            <textarea class="ruled md" id="f-notes" rows="3" placeholder="주석에서 마음에 남은 설명을 적어 보세요"></textarea>
+            <div class="ruled md med-rich" id="f-notes" contenteditable="true" role="textbox" aria-multiline="true" data-rich-kind="meditation" data-placeholder="주석에서 마음에 남은 설명을 적어 보세요" spellcheck="true"></div>
           </section>
           <section>
             <p class="sec-label"><span class="sec-n">3.</span> 하나님은 어떤 분이신가</p>
-            <textarea class="ruled sm" id="f-whoGod" rows="2" placeholder="본문에서 만난 하나님을 적어 보세요"></textarea>
+            <div class="ruled sm med-rich" id="f-whoGod" contenteditable="true" role="textbox" aria-multiline="true" data-rich-kind="meditation" data-placeholder="본문에서 만난 하나님을 적어 보세요" spellcheck="true"></div>
           </section>
           <section>
             <p class="sec-label"><span class="sec-n">4.</span> 느낀 점</p>
-            <textarea class="ruled md" id="f-feeling" rows="3" placeholder="읽고 마음에 남은 점을 적어 보세요"></textarea>
+            <div class="ruled md med-rich" id="f-feeling" contenteditable="true" role="textbox" aria-multiline="true" data-rich-kind="meditation" data-placeholder="읽고 마음에 남은 점을 적어 보세요" spellcheck="true"></div>
           </section>
           <section>
             <p class="sec-label"><span class="sec-n">5.</span> 적용점</p>
-            <textarea class="ruled sm" id="f-apply" rows="2" placeholder="오늘 실천할 것을 적어 보세요"></textarea>
+            <div class="ruled sm med-rich" id="f-apply" contenteditable="true" role="textbox" aria-multiline="true" data-rich-kind="meditation" data-placeholder="오늘 실천할 것을 적어 보세요" spellcheck="true"></div>
           </section>
           <section>
             <p class="sec-label"><span class="sec-n">6.</span> 기도</p>
-            <textarea class="ruled sm" id="f-prayer" rows="2" placeholder="하나님께 드리는 기도를 적어 보세요"></textarea>
+            <div class="ruled sm med-rich" id="f-prayer" contenteditable="true" role="textbox" aria-multiline="true" data-rich-kind="meditation" data-placeholder="하나님께 드리는 기도를 적어 보세요" spellcheck="true"></div>
           </section>
         </div>
       </div>
@@ -1408,6 +1523,25 @@ body.review-pop-open{overflow:hidden}
               <span class="tchip on" id="sChipKrv" role="button" tabindex="0">개역한글</span>
               <span class="tchip" id="sChipKjv" role="button" tabindex="0">KJV</span>
             </div>
+<div class="paint-tools"><button type="button" class="paint-toggle" id="sPaintToggle" aria-pressed="false">✏️ 칠하기</button></div>
+            <div class="note-toolbar paint-toolbar" id="sPaintToolbar" role="toolbar" aria-label="본문 칠하기" hidden>
+              <div class="note-tool-group" role="group" aria-label="형광펜">
+                <span class="note-tool-label">형광펜</span>
+                <button type="button" data-note-format="hl-yellow" aria-label="형광펜 노랑"><span class="note-swatch hl-yellow" aria-hidden="true"></span>노랑</button>
+                <button type="button" data-note-format="hl-blue" aria-label="형광펜 파랑"><span class="note-swatch hl-blue" aria-hidden="true"></span>파랑</button>
+                <button type="button" data-note-format="hl-gray" aria-label="형광펜 회색"><span class="note-swatch hl-gray" aria-hidden="true"></span>회색</button>
+                <button type="button" data-note-format="hl-red" aria-label="형광펜 빨강"><span class="note-swatch hl-red" aria-hidden="true"></span>빨강</button>
+                <button type="button" data-note-format="hl-green" aria-label="형광펜 초록"><span class="note-swatch hl-green" aria-hidden="true"></span>초록</button>
+              </div>
+              <div class="note-tool-group" role="group" aria-label="글자색">
+                <span class="note-tool-label">글자색</span>
+                <button type="button" data-note-format="tc-red" aria-label="글자색 빨강"><span class="note-swatch letter tc-red" aria-hidden="true">가</span>빨강</button>
+                <button type="button" data-note-format="tc-blue" aria-label="글자색 파랑"><span class="note-swatch letter tc-blue" aria-hidden="true">가</span>파랑</button>
+                <button type="button" data-note-format="tc-gray" aria-label="글자색 회색"><span class="note-swatch letter tc-gray" aria-hidden="true">가</span>회색</button>
+                <button type="button" data-note-format="tc-green" aria-label="글자색 초록"><span class="note-swatch letter tc-green" aria-hidden="true">가</span>초록</button>
+              </div>
+              <button type="button" class="note-clear" data-note-format="clear">서식 지우기</button>
+            </div>
             <div id="sBibleLoad" hidden>성경 글을 불러오는 중이에요…</div>
             <div id="sPassageBlocks"></div>
             <button type="button" class="btn-add-pass" id="sBtnAddPassage">+ 본문 추가</button>
@@ -1419,7 +1553,25 @@ body.review-pop-open{overflow:hidden}
           </section>
           <section>
             <p class="sec-label" id="sNoteLabel">설교 노트</p>
-            <textarea class="ruled sermon-note" id="s-note" rows="4" aria-labelledby="sNoteLabel" placeholder="설교 내용을 자유롭게 적어 보세요"></textarea>
+            <div class="note-toolbar" id="sNoteToolbar" role="toolbar" aria-label="설교 노트 서식">
+              <div class="note-tool-group" role="group" aria-label="형광펜">
+                <span class="note-tool-label">형광펜</span>
+                <button type="button" data-note-format="hl-yellow" aria-label="형광펜 노랑"><span class="note-swatch hl-yellow" aria-hidden="true"></span>노랑</button>
+                <button type="button" data-note-format="hl-blue" aria-label="형광펜 파랑"><span class="note-swatch hl-blue" aria-hidden="true"></span>파랑</button>
+                <button type="button" data-note-format="hl-gray" aria-label="형광펜 회색"><span class="note-swatch hl-gray" aria-hidden="true"></span>회색</button>
+                <button type="button" data-note-format="hl-red" aria-label="형광펜 빨강"><span class="note-swatch hl-red" aria-hidden="true"></span>빨강</button>
+                <button type="button" data-note-format="hl-green" aria-label="형광펜 초록"><span class="note-swatch hl-green" aria-hidden="true"></span>초록</button>
+              </div>
+              <div class="note-tool-group" role="group" aria-label="글자색">
+                <span class="note-tool-label">글자색</span>
+                <button type="button" data-note-format="tc-red" aria-label="글자색 빨강"><span class="note-swatch letter tc-red" aria-hidden="true">가</span>빨강</button>
+                <button type="button" data-note-format="tc-blue" aria-label="글자색 파랑"><span class="note-swatch letter tc-blue" aria-hidden="true">가</span>파랑</button>
+                <button type="button" data-note-format="tc-gray" aria-label="글자색 회색"><span class="note-swatch letter tc-gray" aria-hidden="true">가</span>회색</button>
+                <button type="button" data-note-format="tc-green" aria-label="글자색 초록"><span class="note-swatch letter tc-green" aria-hidden="true">가</span>초록</button>
+              </div>
+              <button type="button" class="note-clear" data-note-format="clear">서식 지우기</button>
+            </div>
+            <div class="ruled sermon-note" id="s-note" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="sNoteLabel" data-placeholder="설교 내용을 자유롭게 적어 보세요" spellcheck="true"></div>
           </section>
           <section>
             <p class="sec-label">마음에 남는 말씀</p>
@@ -1758,6 +1910,13 @@ function migrateEntry(raw) {
   // emptyEntry() has highlights:[]. Don't let that hide a legacy `highlight`
   // on old records that never had a highlights array.
   if (!Object.prototype.hasOwnProperty.call(src, "highlights")) delete e.highlights;
+  if (Object.prototype.hasOwnProperty.call(src, "passageMarks")) e.passageMarks = cleanPassageMarks(src.passageMarks);
+  [["summary","summaryHtml"],["notes","notesHtml"],["whoGod","whoGodHtml"],["feeling","feelingHtml"],["apply","applyHtml"],["prayer","prayerHtml"]].forEach(([key, htmlKey]) => {
+    if (!Object.prototype.hasOwnProperty.call(src, htmlKey)) { delete e[htmlKey]; return; }
+    if (typeof src[htmlKey] !== "string") { delete e[htmlKey]; return; }
+    const runs = parseStoredNoteHtml(src[htmlKey]);
+    e[htmlKey] = notePlain(runs) === String(e[key] || "") ? noteSerialize(runs, true) : "";
+  });
   return syncLegacyFields(e);
 }
 
@@ -1845,6 +2004,10 @@ function putEntry(iso, entry) {
     e.apply = prev.apply;
     e.prayer = prev.prayer;
     e.thanks = [...(prev.thanks || ["","",""])];
+    ["summaryHtml","notesHtml","whoGodHtml","feelingHtml","applyHtml","prayerHtml"].forEach(k => {
+      if (typeof prev[k] === "string") e[k] = prev[k];
+      else delete e[k];
+    });
   }
   pendingDeletes.delete(iso);
   e.updatedAt = new Date().toISOString();
@@ -2130,12 +2293,7 @@ function fillTodayForm() {
   qsa("#moodRow [data-mood]").forEach(b => b.classList.toggle("on", b.dataset.mood === (e.mood || "맑음")));
   $("chipKrv").classList.toggle("on", e.showKrv !== false);
   $("chipKjv").classList.toggle("on", !!e.showKjv);
-  $("f-summary").value = e.summary || "";
-  $("f-notes").value = e.notes || "";
-  $("f-whoGod").value = e.whoGod || "";
-  $("f-feeling").value = e.feeling || "";
-  $("f-apply").value = e.apply || "";
-  $("f-prayer").value = e.prayer || "";
+  fillMeditationEditors(e);
   const has = entryHasContent(e);
   $("editActions").hidden = !has;
   renderStreak();
@@ -2148,12 +2306,7 @@ function gatherTodayForm() {
   e.mood = qs("#moodRow [data-mood].on")?.dataset.mood || "맑음";
   e.showKrv = $("chipKrv").classList.contains("on");
   e.showKjv = $("chipKjv").classList.contains("on");
-  e.summary = $("f-summary").value;
-  e.notes = $("f-notes").value;
-  e.whoGod = $("f-whoGod").value;
-  e.feeling = $("f-feeling").value;
-  e.apply = $("f-apply").value;
-  e.prayer = $("f-prayer").value;
+  gatherMeditationEditors(e);
   return e;
 }
 function editorCanSave() {
@@ -2188,6 +2341,7 @@ function renderStreak() {
 
 async function renderPassage() {
   const e = currentEntry();
+  paintRenderMarks = cleanPassageMarks(e.passageMarks);
   const box = $("passageBlocks"), attr = $("attrLine"), load = $("bibleLoad");
   const ps = entryPassages(e);
   if (!ps.length) {
@@ -2229,7 +2383,7 @@ async function renderPassage() {
   attr.classList.toggle("hidden", !parts.length);
   renderHighlight();
 }
-function verseRowHtml(e, book, ch, v, needKrv, needKjv, both, withStar) {
+function verseRowHtmlLegacyUnused(e, book, ch, v, needKrv, needKjv, both, withStar) {
   const ko = needKrv ? verseText("krv", book, ch, v) : "";
   const en = needKjv ? verseText("kjv", book, ch, v) : "";
   if (!ko && !en) return "";
@@ -2254,6 +2408,7 @@ function sortHighlights(hs, e) {
 }
 function renderHighlight() {
   const e = currentEntry();
+  paintRenderMarks = cleanPassageMarks(e.passageMarks);
   const box = $("highlightBox");
   const hs = sortHighlights(entryHighlights(e), e);
   if (!hs.length) {
@@ -2454,9 +2609,9 @@ function renderCollectDetail() {
     box.innerHTML = `
       <div class="d-head"><p class="d-date">${collectDateLabel(iso)}</p></div>
       <div class="d-sec"><p class="sec-label">본문</p>${verseHtml || `<p class="d-ref">본문 없음</p>`}</div>
-      <div class="d-sec"><p class="sec-label">느낀 점</p><p class="d-body">${esc((e.feeling||"").trim()) || "아직 적지 않았어요."}</p></div>
-      <div class="d-sec"><p class="sec-label">적용점</p><p class="d-body">${esc((e.apply||"").trim()) || "아직 적지 않았어요."}</p></div>
-      <div class="d-sec"><p class="sec-label">기도</p><p class="d-body">${esc((e.prayer||"").trim()) || "아직 적지 않았어요."}</p></div>
+      <div class="d-sec"><p class="sec-label">느낀 점</p><p class="d-body">${(e.feeling||"").trim() ? medFieldViewHtml(e, "feeling", "feelingHtml") : "아직 적지 않았어요."}</p></div>
+      <div class="d-sec"><p class="sec-label">적용점</p><p class="d-body">${(e.apply||"").trim() ? medFieldViewHtml(e, "apply", "applyHtml") : "아직 적지 않았어요."}</p></div>
+      <div class="d-sec"><p class="sec-label">기도</p><p class="d-body">${(e.prayer||"").trim() ? medFieldViewHtml(e, "prayer", "prayerHtml") : "아직 적지 않았어요."}</p></div>
       <button type="button" class="d-open" data-open-day="${iso}">그날 묵상 열기</button>`;
     return;
   }
@@ -2817,6 +2972,866 @@ function sermonNoteText(sm) {
   if (typeof sm.note === "string") return sm.note;
   return legacySermonNote(sm);
 }
+/* ===== 설교 노트 서식: 허용된 span class와 글자·줄바꿈만 저장 ===== */
+const NOTE_HL = ["hl-yellow","hl-blue","hl-gray","hl-red","hl-green"];
+const NOTE_TC = ["tc-red","tc-blue","tc-gray","tc-green"];
+const NOTE_REMOVE = new Set(["script","style","iframe","frame","frameset","object","embed","template","noscript","svg","math","textarea","title","head","link","meta","base","xmp","noembed","noframes","select","option","button","input"]);
+const NOTE_BLOCKS = new Set(["div","p","li","ul","ol","blockquote","h1","h2","h3","h4","h5","h6","pre","section","article","tr"]);
+
+function notePlain(runs) { return runs.map(r => r.text).join(""); }
+function noteAddRun(runs, text, hl="", tc="") {
+  if (!text) return;
+  const last=runs[runs.length-1];
+  if (last && last.hl===hl && last.tc===tc) last.text += text;
+  else runs.push({text,hl,tc});
+}
+function noteSerialize(runs, formattedOnly=false) {
+  if (formattedOnly && !runs.some(r => r.hl || r.tc)) return "";
+  return runs.map(r => {
+    const cls=[r.hl,r.tc].filter(Boolean).join(" ");
+    const text=esc(r.text);
+    return cls ? '<span class="' + cls + '">' + text + '</span>' : text;
+  }).join("");
+}
+/* DOM을 순서대로 읽으며 각 경계의 글자 위치를 기록 */
+function noteScan(root, live=false) {
+  const runs=[];
+  const pieces=[];
+  let length=0;
+  const add=(text,hl,tc,node,kind) => {
+    if (!text) return;
+    pieces.push({node,kind,start:length,end:length+text.length});
+    noteAddRun(runs,text,hl,tc);
+    length += text.length;
+  };
+  const walk=(parent,hl,tc) => {
+    [...parent.childNodes].forEach(n => {
+      if (n.nodeType===3) {
+        const text=(n.nodeValue||"").replace(/\r\n?/g,"\n");
+        add(text,hl,tc,n,"text");
+        return;
+      }
+      if (n.nodeType!==1) return;
+      const tag=n.localName.toLowerCase();
+      if (NOTE_REMOVE.has(tag)) return;
+      if (live && tag==="br") {
+        if (!n.hasAttribute("data-note-end")) add("\n",hl,tc,n,"br");
+        return;
+      }
+      if (live && NOTE_BLOCKS.has(tag)) {
+        if (length>0) add("\n","","",n,"block");
+        const soleBr=n.childNodes.length===1 && n.firstChild.nodeType===1 && n.firstChild.localName==="br";
+        if (!soleBr) walk(n,hl,tc);
+        return;
+      }
+      let h=hl,t=tc;
+      if (tag==="span") {
+        (n.getAttribute("class")||"").split(/\s+/).forEach(c => {
+          if (NOTE_HL.includes(c)) h=c;
+          if (NOTE_TC.includes(c)) t=c;
+        });
+      }
+      walk(n,h,t);
+    });
+  };
+  walk(root,"","");
+  return {runs,pieces,length};
+}
+function parseStoredNoteHtml(html) {
+  const tpl=document.createElement("template");
+  tpl.innerHTML=typeof html==="string" ? html : "";
+  return noteScan(tpl.content,false).runs;
+}
+function sermonFormattedHtml(sm) {
+  if (!sm || typeof sm.noteHtml!=="string" || !sm.noteHtml) return "";
+  const runs=parseStoredNoteHtml(sm.noteHtml);
+  // 다른 경로에서 일반 텍스트가 바뀌었으면 오래된 서식을 표시하지 않음
+  if (notePlain(runs)!==sermonNoteText(sm)) return "";
+  return noteSerialize(runs,true);
+}
+function noteSlice(runs,start,end) {
+  const out=[];
+  let pos=0;
+  runs.forEach(r => {
+    const a=Math.max(start,pos), b=Math.min(end,pos+r.text.length);
+    if (a<b) noteAddRun(out,r.text.slice(a-pos,b-pos),r.hl,r.tc);
+    pos += r.text.length;
+  });
+  return out;
+}
+
+const richEditors={};
+let richEl=null;
+function richState(el) {
+  if (!richEditors[el.id]) richEditors[el.id]={saved:null,format:null,undo:[],redo:[],hist:null,time:0,selecting:false,composing:false};
+  return richEditors[el.id];
+}
+function richDateKey(el) { return (el && el.dataset.richKind==="meditation" ? "m:" : "s:") + (el && el.dataset.richKind==="meditation" ? currentDate : sermonDate); }
+function useRich(el) { richEl = typeof el==="string" ? document.getElementById(el) : el; return richEl; }
+
+function notePointAtOffset(root,pos) {
+  const scan=noteScan(root,true);
+  const texts=scan.pieces.filter(p=>p.kind==="text");
+  for (const p of texts) {
+    if (pos<=p.end) return {node:p.node,offset:Math.max(0,Math.min(pos-p.start,p.node.nodeValue.length))};
+  }
+  if (texts.length) {
+    const p=texts[texts.length-1];
+    // 마지막 글자 뒤에 줄바꿈 요소가 있으면 편집기 끝에 둠
+    if (pos<p.end || pos===scan.length && scan.length===p.end) return {node:p.node,offset:p.node.nodeValue.length};
+  }
+  const sentinel=root.querySelector(":scope > [data-note-end]");
+  if (sentinel) return {node:root,offset:[...root.childNodes].indexOf(sentinel)};
+  return {node:root,offset:root.childNodes.length};
+}
+
+function noteSimpleOffset(root, node, offset) {
+  if (!node || !root.contains(node)) return 0;
+  const range=document.createRange();
+  try {
+    range.setStart(root,0);
+    range.setEnd(node,offset);
+  } catch(e) { return 0; }
+  const box=document.createElement("div");
+  box.appendChild(range.cloneContents());
+  return noteScan(box,true).length;
+}
+
+function readNoteSelection() {
+  const el=richEl, sel=window.getSelection();
+  if (!el || !sel || !sel.rangeCount) return null;
+  const r=sel.getRangeAt(0);
+  if (!el.contains(r.startContainer) || !el.contains(r.endContainer)) return null;
+  const a=noteSimpleOffset(el,r.startContainer,r.startOffset);
+  const b=noteSimpleOffset(el,r.endContainer,r.endOffset);
+  return {start:Math.min(a,b),end:Math.max(a,b),date:richDateKey(richEl)};
+}
+function rememberNoteSelection() {
+  const s=readNoteSelection();
+  if (s) {
+    richState(richEl).saved=s;
+    if (s.end>s.start) richState(richEl).format={...s};
+  }
+}
+function currentNoteSelection() {
+  const cur=readNoteSelection();
+  if (cur) return cur;
+  if (richState(richEl).saved && richState(richEl).saved.date===richDateKey(richEl)) return richState(richEl).saved;
+  return null;
+}
+function setNoteSelection(start,end=start) {
+  const el=richEl;
+  el.focus({preventScroll:true});
+  const a=notePointAtOffset(el,start), b=notePointAtOffset(el,end);
+  const r=document.createRange();
+  r.setStart(a.node,a.offset); r.setEnd(b.node,b.offset);
+  const sel=window.getSelection();
+  sel.removeAllRanges(); sel.addRange(r);
+  richState(richEl).saved={start,end,date:richDateKey(richEl)};
+}
+function noteEditorRuns() { useRich("s-note"); return noteScan(richEl,true).runs; }
+function richEditorRuns(el) { useRich(el); return noteScan(richEl,true).runs; }
+function renderNoteEditorRuns(runs) {
+  const el=richEl;
+  const text=notePlain(runs);
+  el.innerHTML=noteSerialize(runs,false);
+  if (text.endsWith("\n")) {
+    const br=document.createElement("br");
+    br.setAttribute("data-note-end","1");
+    el.appendChild(br);
+  }
+}
+function noteSnapshot() {
+  const runs=noteScan(richEl,true).runs;
+  const sel=readNoteSelection() || richState(richEl).saved || {start:0,end:0};
+  return {runs:runs.map(r=>({...r})),start:sel.start,end:sel.end};
+}
+function resetNoteHistory() {
+  richState(richEl).undo=[];richState(richEl).redo=[];
+  richState(richEl).hist=noteSnapshot();
+  richState(richEl).time=0;
+}
+function recordNoteHistory(force=false) {
+  const next=noteSnapshot();
+  if (!richState(richEl).hist) {richState(richEl).hist=next;return;}
+  if (noteSerialize(next.runs)===noteSerialize(richState(richEl).hist.runs)) return;
+  const now=Date.now();
+  if (force || !richState(richEl).undo.length || now-richState(richEl).time>800) {
+    richState(richEl).undo.push(richState(richEl).hist);
+    if (richState(richEl).undo.length>100) richState(richEl).undo.shift();
+  }
+  richState(richEl).hist=next;
+  richState(richEl).time=force ? 0 : now;
+  richState(richEl).redo=[];
+}
+function changedNote() {
+  const el=richEl;
+  if (el.dataset.richKind==="meditation") { autosaveToday(); scheduleSaveConfirm(); }
+  else { resizeSermonNote(); autosaveSermon(); scheduleSermonSaveConfirm(); }
+  const sel=readNoteSelection();
+  if (sel && sel.start===sel.end && sel.end===noteScan(el,true).length && el.scrollHeight>el.clientHeight) {
+    el.scrollTop=el.scrollHeight;
+  }
+}
+function restoreNoteHistory(redo=false) {
+  const from=redo?richState(richEl).redo:richState(richEl).undo;
+  const to=redo?richState(richEl).undo:richState(richEl).redo;
+  if (!from.length) return;
+  to.push(noteSnapshot());
+  const st=from.pop();
+  renderNoteEditorRuns(st.runs);
+  setNoteSelection(st.start,st.end);
+  richState(richEl).hist=noteSnapshot();
+  richState(richEl).time=0;
+  changedNote();
+}
+function fillRichEditor(el, text, rich) {
+  useRich(el);
+  const runs=rich ? parseStoredNoteHtml(rich) : (text ? [{text,hl:"",tc:""}] : []);
+  renderNoteEditorRuns(runs);
+  richState(richEl).saved=null;
+  richState(richEl).format=null;
+  resetNoteHistory();
+}
+function fillNoteEditor(sm) {
+  useRich("s-note");
+  const text=sermonNoteText(sm);
+  const rich=sermonFormattedHtml(sm);
+  const runs=rich ? parseStoredNoteHtml(rich) : (text ? [{text,hl:"",tc:""}] : []);
+  renderNoteEditorRuns(runs);
+  richState(richEl).saved=null;
+  richState(richEl).format=null;
+  resetNoteHistory();
+}
+function applyNoteFormat(action) {
+  if (![...NOTE_HL,...NOTE_TC,"clear"].includes(action)) return;
+  const el=richEl;
+  const cur=readNoteSelection();
+  // 모바일에서 도구 버튼을 누르며 선택 표시가 사라져도 마지막 선택 영역 사용
+  const sel=(cur && cur.end>cur.start) ? cur :
+    ((richState(richEl).format && richState(richEl).format.date===richDateKey(richEl)) ? richState(richEl).format : currentNoteSelection());
+  const runs=noteScan(el,true).runs;
+  const len=notePlain(runs).length;
+  if (!sel || sel.end<=sel.start || sel.start>=len) {
+    toast(el.dataset.richKind==="meditation" ? "먼저 꾸밀 글을 선택해 주세요." : "먼저 설교 노트에서 꾸밀 글을 선택해 주세요.",1800);
+    return;
+  }
+  const start=Math.max(0,sel.start), end=Math.min(len,sel.end);
+  const middle=noteSlice(runs,start,end);
+  const out=[];
+  noteSlice(runs,0,start).forEach(r=>noteAddRun(out,r.text,r.hl,r.tc));
+  middle.forEach(r=>{
+    let hl=r.hl,tc=r.tc;
+    if (action==="clear") {hl="";tc="";}
+    else if (NOTE_HL.includes(action)) hl=action;
+    else tc=action;
+    noteAddRun(out,r.text,hl,tc);
+  });
+  noteSlice(runs,end,len).forEach(r=>noteAddRun(out,r.text,r.hl,r.tc));
+  const top=el.scrollTop;
+  renderNoteEditorRuns(out);
+  setNoteSelection(start,end);
+  el.scrollTop=top;
+  recordNoteHistory(true);
+  if (el.dataset.richKind!=="meditation") resizeSermonNote();
+  el.scrollTop=top;
+  if (el.dataset.richKind==="meditation") { autosaveToday(); scheduleSaveConfirm(); }
+  else { autosaveSermon(); scheduleSermonSaveConfirm(); }
+}
+function insertNotePlain(text) {
+  const el=richEl;
+  text=String(text||"").replace(/\r\n?/g,"\n");
+  const sel=currentNoteSelection();
+  const runs=noteScan(el,true).runs;
+  const len=notePlain(runs).length;
+  const start=sel ? Math.min(sel.start,len) : len;
+  const end=sel ? Math.min(sel.end,len) : len;
+  // 선택한 시작 위치 앞 글자의 서식을 이어서 입력
+  let style={hl:"",tc:""};
+  if (start>0) {
+    const prev=noteSlice(runs,start-1,start)[0];
+    if (prev && prev.text!=="\n") style={hl:prev.hl,tc:prev.tc};
+  }
+  const out=[];
+  noteSlice(runs,0,start).forEach(r=>noteAddRun(out,r.text,r.hl,r.tc));
+  noteAddRun(out,text,style.hl,style.tc);
+  noteSlice(runs,end,len).forEach(r=>noteAddRun(out,r.text,r.hl,r.tc));
+  const top=el.scrollTop;
+  renderNoteEditorRuns(out);
+  setNoteSelection(start+text.length);
+  el.scrollTop=top;
+  recordNoteHistory(true);
+  changedNote();
+  if (start+text.length<noteScan(el,true).length) {
+    const sel2=window.getSelection();
+    if (sel2 && sel2.rangeCount) {
+      const rect=sel2.getRangeAt(0).getBoundingClientRect();
+      const box=el.getBoundingClientRect();
+      if (rect.bottom>box.bottom) el.scrollTop += rect.bottom-box.bottom;
+      else if (rect.top<box.top && rect.height) el.scrollTop -= box.top-rect.top;
+    }
+  }
+}
+
+function setupNoteEditor(elId="s-note", barId="sNoteToolbar") {
+  const el=useRich(elId), bar=barId ? $(barId) : null;
+  if (!el || (barId && !bar)) return;
+  document.addEventListener("selectionchange",()=>{
+    const sel=window.getSelection();
+    if (!sel || !sel.rangeCount) return;
+    const n=sel.getRangeAt(0).startContainer;
+    if (n && (n===el || el.contains(n))) { useRich(el); rememberNoteSelection(); }
+  });
+  
+  el.addEventListener("pointerdown",()=>{useRich(el);richState(el).selecting=true;richState(el).format=null;});
+  document.addEventListener("pointerup",()=>{
+    if (!richState(el).selecting) return;
+    useRich(el);
+    setTimeout(()=>{
+      useRich(el);
+      richState(el).selecting=false;
+      const s=readNoteSelection();
+      richState(el).format=(s && s.end>s.start) ? {...s} : null;
+    },0);
+  });
+  document.addEventListener("pointercancel",()=>{richState(el).selecting=false;});
+  el.addEventListener("keydown",ev=>{useRich(el);
+    if (ev.key.startsWith("Arrow") || ev.key==="Home" || ev.key==="End") {
+      if (!ev.shiftKey) richState(el).format=null;
+    }
+  });
+  el.addEventListener("input",()=>{useRich(el);
+    const s=readNoteSelection();
+    richState(el).format=(s && s.end>s.start) ? {...s} : null;
+  });
+
+  if (bar) bar.addEventListener("pointerdown",ev=>{useRich(el);
+    const b=ev.target.closest("[data-note-format]");
+    if (!b) return;
+    rememberNoteSelection();
+    if (ev.pointerType==="mouse") ev.preventDefault();
+  });
+  if (bar) bar.addEventListener("mousedown",ev=>{useRich(el);
+    if (ev.target.closest("[data-note-format]")) {
+      rememberNoteSelection();
+      ev.preventDefault();
+    }
+  });
+  if (bar) bar.addEventListener("touchstart",()=>{useRich(el);rememberNoteSelection();},{passive:true});
+  if (bar) bar.addEventListener("click",ev=>{useRich(el);
+    const b=ev.target.closest("[data-note-format]");
+    if (b) applyNoteFormat(b.dataset.noteFormat);
+  });
+
+  el.addEventListener("paste",ev=>{useRich(el);
+    ev.preventDefault();
+    rememberNoteSelection();
+    const cd=ev.clipboardData || window.clipboardData;
+    insertNotePlain(cd ? cd.getData("text/plain") : "");
+  });
+  el.addEventListener("dragover",ev=>{useRich(el);ev.preventDefault();});
+  el.addEventListener("drop",ev=>{useRich(el);
+    ev.preventDefault();
+    const dt=ev.dataTransfer;
+    if (!dt) return;
+    let range=null;
+    if (document.caretRangeFromPoint) range=document.caretRangeFromPoint(ev.clientX,ev.clientY);
+    else if (document.caretPositionFromPoint) {
+      const p=document.caretPositionFromPoint(ev.clientX,ev.clientY);
+      if (p) {range=document.createRange();range.setStart(p.offsetNode,p.offset);range.collapse(true);}
+    }
+    if (range && el.contains(range.startContainer)) {
+      const off=noteSimpleOffset(el,range.startContainer,range.startOffset);
+      setNoteSelection(off);
+    }
+    insertNotePlain(dt.getData("text/plain"));
+  });
+  el.addEventListener("copy",ev=>{useRich(el);
+    const sel=readNoteSelection();
+    if (!sel || sel.start===sel.end || !ev.clipboardData) return;
+    ev.preventDefault();
+    const runs=noteSlice(noteScan(el,true).runs,sel.start,sel.end);
+    ev.clipboardData.setData("text/plain",notePlain(runs));
+  });
+  el.addEventListener("cut",ev=>{useRich(el);
+    const sel=readNoteSelection();
+    if (!sel || sel.start===sel.end || !ev.clipboardData) return;
+    ev.preventDefault();
+    ev.clipboardData.setData("text/plain",notePlain(noteSlice(noteScan(el,true).runs,sel.start,sel.end)));
+    insertNotePlain("");
+  });
+
+  el.addEventListener("keydown",ev=>{useRich(el);
+    if (ev.isComposing || ev.keyCode===229) return;
+    const mod=ev.ctrlKey || ev.metaKey;
+    if (mod && !ev.altKey && ev.key.toLowerCase()==="z") {
+      ev.preventDefault();restoreNoteHistory(ev.shiftKey);return;
+    }
+    if (mod && !ev.altKey && ev.key.toLowerCase()==="y") {
+      ev.preventDefault();restoreNoteHistory(true);return;
+    }
+    if (mod && !ev.altKey && ["b","i","u"].includes(ev.key.toLowerCase())) {
+      ev.preventDefault();return;
+    }
+    if (ev.key==="Enter") {
+      ev.preventDefault();
+      rememberNoteSelection();
+      insertNotePlain("\n");
+    }
+  });
+  el.addEventListener("beforeinput",ev=>{useRich(el);
+    const type=ev.inputType||"";
+    if (type==="historyUndo" || type==="historyRedo") {
+      ev.preventDefault();restoreNoteHistory(type==="historyRedo");return;
+    }
+    if (type==="insertParagraph" || type==="insertLineBreak") {
+      ev.preventDefault();rememberNoteSelection();insertNotePlain("\n");return;
+    }
+    if (type==="insertFromPaste" || type==="insertFromPasteAsQuotation" || type==="insertFromDrop") {
+      // paste/drop 이벤트가 직접 처리. 여기로 오면 일반 텍스트만 삽입
+      ev.preventDefault();
+      if (ev.dataTransfer) insertNotePlain(ev.dataTransfer.getData("text/plain"));
+      else if (ev.data) insertNotePlain(ev.data);
+      return;
+    }
+    if (type.startsWith("format")) {ev.preventDefault();return;}
+  });
+
+  
+  const afterInput=()=>{
+    let runs=noteScan(el,true).runs;
+    // 모든 글자를 지웠을 때 브라우저가 남기는 빈 요소 정리
+    if (!notePlain(runs).length || (el.childNodes.length===1 && el.firstChild.nodeName==="BR")) {
+      el.replaceChildren();
+      runs=[];
+    } else {
+      // 브라우저가 만든 div/br을 허용된 형태로 정리
+      const clean=[...el.querySelectorAll("*")].every(n =>
+        (n.localName==="span" && [...n.attributes].every(a=>a.name==="class")) ||
+        (n.localName==="br" && n.hasAttribute("data-note-end")));
+      const text=notePlain(runs);
+      const hasTail=!!el.querySelector(":scope > [data-note-end]");
+      if (!clean || text.endsWith("\n")!==hasTail) {
+        const sel=readNoteSelection();
+        const top=el.scrollTop;
+        renderNoteEditorRuns(runs);
+        if (sel) setNoteSelection(sel.start,sel.end);
+        el.scrollTop=top;
+      }
+    }
+    rememberNoteSelection();
+    recordNoteHistory(false);
+    changedNote();
+  };
+  el.addEventListener("compositionstart",()=>{useRich(el);richState(el).composing=true;});
+  el.addEventListener("compositionend",()=>{useRich(el);richState(el).composing=false;afterInput();});
+  el.addEventListener("input",ev=>{useRich(el);
+    if (richState(el).composing || ev.isComposing) {
+      if (el.dataset.richKind!=="meditation") resizeSermonNote();
+      if (el.dataset.richKind==="meditation") { autosaveToday(); scheduleSaveConfirm(); }
+      else { autosaveSermon(); scheduleSermonSaveConfirm(); }
+      return;
+    }
+    afterInput();
+  });
+}
+
+
+/* ===== 묵상 기록 서식 ===== */
+const MED_FIELDS = [
+  ["f-summary","summary","summaryHtml"],
+  ["f-notes","notes","notesHtml"],
+  ["f-whoGod","whoGod","whoGodHtml"],
+  ["f-feeling","feeling","feelingHtml"],
+  ["f-apply","apply","applyHtml"],
+  ["f-prayer","prayer","prayerHtml"]
+];
+let lastMedEditor = null;
+function medFormattedHtml(e, key, htmlKey) {
+  if (!e || typeof e[htmlKey] !== "string" || !e[htmlKey]) return "";
+  const runs = parseStoredNoteHtml(e[htmlKey]);
+  if (notePlain(runs) !== String(e[key] || "")) return "";
+  return noteSerialize(runs, true);
+}
+function medFieldViewHtml(e, key, htmlKey) {
+  const text = String((e && e[key]) || "");
+  const rich = medFormattedHtml(e, key, htmlKey);
+  if (!rich) return esc(text.trim());
+  const runs = parseStoredNoteHtml(rich);
+  const plain = notePlain(runs);
+  const lead = plain.length - plain.trimStart().length;
+  const end = plain.trimEnd().length;
+  return noteSerialize(noteSlice(runs, lead, Math.max(lead, end)));
+}
+function fillMeditationEditors(e) {
+  MED_FIELDS.forEach(([id, key, htmlKey]) => {
+    const el = $(id);
+    if (!el) return;
+    fillRichEditor(el, String(e[key] || ""), medFormattedHtml(e, key, htmlKey));
+  });
+}
+function gatherMeditationEditors(e) {
+  MED_FIELDS.forEach(([id, key, htmlKey]) => {
+    const el = $(id);
+    if (!el) return;
+    const runs = richEditorRuns(el);
+    const text = notePlain(runs);
+    const rich = noteSerialize(runs, true);
+    const before = medFormattedHtml(e, key, htmlKey);
+    e[key] = text;
+    if (rich || before || typeof e[htmlKey] === "string") e[htmlKey] = rich;
+  });
+}
+function setupMeditationEditors() {
+  const bar = $("mNoteToolbar");
+  MED_FIELDS.forEach(([id]) => {
+    const el = $(id);
+    if (!el) return;
+    el.dataset.richKind = "meditation";
+    setupNoteEditor(id, null);
+    const mark = () => { lastMedEditor = el; };
+    el.addEventListener("focus", mark);
+    el.addEventListener("pointerdown", mark);
+    el.addEventListener("keyup", mark);
+  });
+  if (!bar) return;
+  const remember = () => {
+    if (!lastMedEditor) return;
+    useRich(lastMedEditor);
+    rememberNoteSelection();
+  };
+  bar.addEventListener("pointerdown", ev => {
+    if (!ev.target.closest("[data-note-format]")) return;
+    remember();
+    if (ev.pointerType === "mouse") ev.preventDefault();
+  });
+  bar.addEventListener("mousedown", ev => {
+    if (!ev.target.closest("[data-note-format]")) return;
+    remember();
+    ev.preventDefault();
+  });
+  bar.addEventListener("touchstart", remember, {passive:true});
+  bar.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-note-format]");
+    if (!b) return;
+    if (!lastMedEditor) { toast("먼저 꾸밀 글을 선택해 주세요.", 1800); return; }
+    useRich(lastMedEditor);
+    applyNoteFormat(b.dataset.noteFormat);
+  });
+}
+
+
+/* ===== 본문 칠하기: 성경 글은 바꾸지 않고 passageMarks에만 저장 ===== */
+function cleanPassageMarks(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  raw.forEach(m => {
+    if (!m || typeof m !== "object") return;
+    const book = Number(m.book), chapter = Number(m.chapter), verse = Number(m.verse);
+    const start = Number(m.start), end = Number(m.end);
+    if (![book, chapter, verse, start, end].every(Number.isInteger)) return;
+    if (book < 1 || chapter < 1 || verse < 1 || start < 0 || end <= start) return;
+    if (m.lang !== "krv" && m.lang !== "kjv") return;
+    const hl = NOTE_HL.includes(m.hl) ? m.hl : "";
+    const tc = NOTE_TC.includes(m.tc) ? m.tc : "";
+    if (m.hl && !hl) return;
+    if (m.tc && !tc) return;
+    if (!hl && !tc) return;
+    const item = { book, chapter, verse, lang: m.lang, start, end };
+    if (hl) item.hl = hl;
+    if (tc) item.tc = tc;
+    out.push(item);
+  });
+  return out;
+}
+function paintedVerseHtml(text, marks, book, chapter, verse, lang) {
+  text = String(text || "");
+  const len = text.length;
+  const list = cleanPassageMarks(marks).filter(m =>
+    m.book === book && m.chapter === chapter && m.verse === verse && m.lang === lang && m.end <= len
+  );
+  if (!list.length) return esc(text);
+  const bounds = new Set([0, len]);
+  list.forEach(m => { bounds.add(m.start); bounds.add(m.end); });
+  const pts = [...bounds].sort((a,b) => a-b);
+  let html = "";
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i+1];
+    if (b <= a) continue;
+    let hl = "", tc = "";
+    list.forEach(m => {
+      if (m.start <= a && m.end >= b) {
+        if (m.hl) hl = m.hl;
+        if (m.tc) tc = m.tc;
+      }
+    });
+    const chunk = esc(text.slice(a, b));
+    const cls = [hl, tc].filter(Boolean).join(" ");
+    html += cls ? '<span class="' + cls + '">' + chunk + '</span>' : chunk;
+  }
+  return html;
+}
+
+let paintRenderMarks = [];
+function verseRowHtml(e, book, ch, v, needKrv, needKjv, both, withStar) {
+  const ko = needKrv ? verseText("krv", book, ch, v) : "";
+  const en = needKjv ? verseText("kjv", book, ch, v) : "";
+  if (!ko && !en) return "";
+  const marks = paintRenderMarks;
+  const hi = isHighlighted(e, book, ch, v) ? " hi" : "";
+  const koLang = needKrv ? "krv" : "kjv";
+  const body = both
+    ? '<div class="vt-col"><span class="vt" data-lang="krv">' + paintedVerseHtml(ko, marks, book, ch, v, "krv") + '</span>' + (en ? '<span class="vt en" data-lang="kjv">' + paintedVerseHtml(en, marks, book, ch, v, "kjv") + '</span>' : "") + '</div>'
+    : '<span class="vt" data-lang="' + koLang + '">' + paintedVerseHtml(ko || en, marks, book, ch, v, koLang) + '</span>';
+  const star = withStar ? '<span class="star' + (hi ? " on" : "") + '" aria-hidden="true">' + (hi ? "★" : "☆") + '</span>' : "";
+  return '<div class="pv' + hi + '" data-verse="' + v + '" data-book="' + book + '" data-chapter="' + ch + '"><span class="vn">' + v + '</span>' + body + star + '</div>';
+}
+
+const paintModes = { medEdit:false, medView:false, sermonEdit:false, sermonView:false };
+const paintSaved = {};
+function paintAreaOn(area) { return !!paintModes[area]; }
+function paintKindOf(area) { return String(area || "").startsWith("sermon") ? "sermon" : "med"; }
+function paintRecord(area) {
+  return paintKindOf(area) === "sermon" ? getSermon(sermonDate) : getEntry(currentDate);
+}
+function savePaintRecord(area, rec) {
+  if (paintKindOf(area) === "sermon") putSermon(sermonDate, rec);
+  else putEntry(currentDate, rec);
+}
+function paintRoots(area) {
+  if (area === "medEdit") return [$("passageBlocks"), $("highlightBox")].filter(Boolean);
+  if (area === "medView") return [$("readBody")].filter(Boolean);
+  if (area === "sermonEdit") return [$("sPassageBlocks")].filter(Boolean);
+  if (area === "sermonView") return [$("sReadBody")].filter(Boolean);
+  return [];
+}
+function areaOfNode(node) {
+  if (!node) return null;
+  const el = node.nodeType === 1 ? node : node.parentElement;
+  if (!el || !el.closest) return null;
+  if (el.closest("#passageBlocks") || el.closest("#highlightBox")) return "medEdit";
+  if (el.closest("#readBody")) return "medView";
+  if (el.closest("#sPassageBlocks")) return "sermonEdit";
+  if (el.closest("#sReadBody")) return "sermonView";
+  return null;
+}
+function syncPaintUi(area) {
+  const on = paintAreaOn(area);
+  const toggleId = { medEdit:"mPaintToggle", medView:"mViewPaintToggle", sermonEdit:"sPaintToggle", sermonView:"sViewPaintToggle" }[area];
+  const barId = { medEdit:"mPaintToolbar", medView:"mViewPaintToolbar", sermonEdit:"sPaintToolbar", sermonView:"sViewPaintToolbar" }[area];
+  const t = $(toggleId), bar = $(barId);
+  if (t) { t.classList.toggle("on", on); t.setAttribute("aria-pressed", on ? "true" : "false"); }
+  if (bar) bar.hidden = !on;
+  paintRoots(area).forEach(root => root.classList.toggle("paint-on", on));
+}
+function setPaintMode(area, on) {
+  paintModes[area] = !!on;
+  if (!on) paintSaved[area] = null;
+  syncPaintUi(area);
+}
+function textOffsetIn(root, node, offset) {
+  if (!node || !(root === node || root.contains(node))) return null;
+  const range = document.createRange();
+  try { range.setStart(root, 0); range.setEnd(node, offset); }
+  catch (err) { return null; }
+  return range.toString().length;
+}
+function selectionSegments(range) {
+  const segs = [];
+  if (!range) return segs;
+  document.querySelectorAll(".vt[data-lang]").forEach(vt => {
+    let hit = false;
+    try { hit = range.intersectsNode(vt); } catch (err) { hit = false; }
+    if (!hit) return;
+    const pv = vt.closest(".pv");
+    if (!pv || !pv.dataset.verse) return;
+    const book = +pv.dataset.book, chapter = +pv.dataset.chapter, verse = +pv.dataset.verse;
+    const lang = vt.dataset.lang;
+    const len = (vt.textContent || "").length;
+    let start = 0, end = len;
+    if (vt === range.startContainer || vt.contains(range.startContainer)) {
+      const off = textOffsetIn(vt, range.startContainer, range.startOffset);
+      if (off != null) start = off;
+    }
+    if (vt === range.endContainer || vt.contains(range.endContainer)) {
+      const off = textOffsetIn(vt, range.endContainer, range.endOffset);
+      if (off != null) end = off;
+    }
+    start = Math.max(0, Math.min(len, start));
+    end = Math.max(0, Math.min(len, end));
+    if (end > start) segs.push({ book, chapter, verse, lang, start, end });
+  });
+  return segs;
+}
+function rememberPaintSelection() {
+  const sel = window.getSelection();
+  if (!sel || !sel.rangeCount || sel.isCollapsed) return;
+  const range = sel.getRangeAt(0);
+  const area = areaOfNode(range.startContainer);
+  if (!area || !paintAreaOn(area)) return;
+  if (!selectionSegments(range).length) return;
+  paintSaved[area] = range.cloneRange();
+}
+function currentPaintRange(area) {
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount && !sel.isCollapsed) {
+    const range = sel.getRangeAt(0);
+    if (areaOfNode(range.startContainer) === area && selectionSegments(range).length) return range;
+  }
+  return paintSaved[area] || null;
+}
+function sameVerse(m, seg) {
+  return m.book === seg.book && m.chapter === seg.chapter && m.verse === seg.verse && m.lang === seg.lang;
+}
+function applyPaintToMarks(marks, segs, action) {
+  let next = cleanPassageMarks(marks);
+  segs.forEach(seg => {
+    const kept = [];
+    next.forEach(m => {
+      if (!sameVerse(m, seg) || m.end <= seg.start || m.start >= seg.end) { kept.push(m); return; }
+      if (m.start < seg.start) kept.push({ ...m, end: seg.start });
+      if (m.end > seg.end) kept.push({ ...m, start: seg.end });
+      const a = Math.max(m.start, seg.start), b = Math.min(m.end, seg.end);
+      if (b > a && action !== "clear") {
+        let hl = m.hl || "", tc = m.tc || "";
+        if (NOTE_HL.includes(action)) hl = action;
+        else if (NOTE_TC.includes(action)) tc = action;
+        const mid = { book:m.book, chapter:m.chapter, verse:m.verse, lang:m.lang, start:a, end:b };
+        if (hl) mid.hl = hl;
+        if (tc) mid.tc = tc;
+        kept.push(mid);
+      }
+    });
+    if (action !== "clear") {
+      const cuts = new Set([seg.start, seg.end]);
+      kept.forEach(m => {
+        if (sameVerse(m, seg) && m.end > seg.start && m.start < seg.end) {
+          cuts.add(Math.max(m.start, seg.start));
+          cuts.add(Math.min(m.end, seg.end));
+        }
+      });
+      const pts = [...cuts].sort((a,b)=>a-b);
+      for (let i=0;i<pts.length-1;i++) {
+        const a = pts[i], b = pts[i+1];
+        if (b <= a) continue;
+        const hit = kept.some(m => sameVerse(m, seg) && m.start <= a && m.end >= b);
+        if (hit) continue;
+        const mid = { book:seg.book, chapter:seg.chapter, verse:seg.verse, lang:seg.lang, start:a, end:b };
+        if (NOTE_HL.includes(action)) mid.hl = action;
+        else if (NOTE_TC.includes(action)) mid.tc = action;
+        if (mid.hl || mid.tc) kept.push(mid);
+      }
+    }
+    next = kept;
+  });
+  next = cleanPassageMarks(next);
+  next.sort((a,b) => a.book-b.book || a.chapter-b.chapter || a.verse-b.verse || String(a.lang).localeCompare(b.lang) || a.start-b.start || a.end-b.end);
+  const merged = [];
+  next.forEach(m => {
+    const last = merged[merged.length-1];
+    if (last && sameVerse(last, m) && last.end === m.start && (last.hl||"") === (m.hl||"") && (last.tc||"") === (m.tc||"")) last.end = m.end;
+    else merged.push({...m});
+  });
+  return merged;
+}
+async function rerenderPaint(area) {
+  if (area === "medEdit") await renderPassage();
+  else if (area === "medView") await renderDayView();
+  else if (area === "sermonEdit") await renderSermonPassage();
+  else if (area === "sermonView") await renderSermonView();
+  syncPaintUi(area);
+}
+function applyPaintAction(area, action) {
+  if (![...NOTE_HL, ...NOTE_TC, "clear"].includes(action)) return;
+  const range = currentPaintRange(area);
+  const segs = selectionSegments(range);
+  if (!segs.length) { toast("먼저 본문에서 칠할 글을 선택해 주세요.", 1800); return; }
+  const rec = paintRecord(area);
+  rec.passageMarks = applyPaintToMarks(rec.passageMarks, segs, action);
+  savePaintRecord(area, rec);
+  paintSaved[area] = null;
+  const sel = window.getSelection();
+  if (sel) sel.removeAllRanges();
+  rerenderPaint(area);
+  toast("저장되었습니다", 1500);
+}
+function bindPaintToolbar(barId, areaFn) {
+  const bar = $(barId);
+  if (!bar || bar.dataset.bound) return;
+  bar.dataset.bound = "1";
+  const keep = () => rememberPaintSelection();
+  bar.addEventListener("pointerdown", ev => {
+    if (!ev.target.closest("[data-note-format]")) return;
+    keep();
+    if (ev.pointerType === "mouse") ev.preventDefault();
+  });
+  bar.addEventListener("mousedown", ev => {
+    if (!ev.target.closest("[data-note-format]")) return;
+    keep();
+    ev.preventDefault();
+  });
+  bar.addEventListener("touchstart", keep, {passive:true});
+  bar.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-note-format]");
+    if (!b) return;
+    const area = areaFn();
+    if (!area || !paintAreaOn(area)) return;
+    applyPaintAction(area, b.dataset.noteFormat);
+  });
+}
+function bindPaintToggle(id, area) {
+  const t = $(id);
+  if (!t || t.dataset.bound) return;
+  t.dataset.bound = "1";
+  t.addEventListener("click", () => setPaintMode(area, !paintAreaOn(area)));
+}
+function paintToolbarHtml(barId) {
+  const src = $("sNoteToolbar");
+  const bar = document.createElement("div");
+  bar.className = "note-toolbar paint-toolbar";
+  bar.id = barId;
+  bar.setAttribute("role", "toolbar");
+  bar.setAttribute("aria-label", "본문 칠하기");
+  bar.hidden = true;
+  bar.innerHTML = src ? src.innerHTML : "";
+  return bar;
+}
+function ensureViewPaintControls(area) {
+  const host = area === "medView" ? $("readBody") : $("sReadBody");
+  if (!host) return;
+  const want = area === "medView" ? "본문" : "설교 본문";
+  const label = [...host.querySelectorAll(".sec-label")].find(n => (n.textContent || "").trim() === want);
+  if (!label) return;
+  const tid = area === "medView" ? "mViewPaintToggle" : "sViewPaintToggle";
+  const bid = area === "medView" ? "mViewPaintToolbar" : "sViewPaintToolbar";
+  if (!document.getElementById(tid)) {
+    const section = label.closest("section") || host;
+    const tools = document.createElement("div");
+    tools.className = "paint-tools";
+    tools.innerHTML = '<button type="button" class="paint-toggle" id="' + tid + '" aria-pressed="false">✏️ 칠하기</button>';
+    const head = label.closest(".ref-tools") || label;
+    head.after(tools);
+    tools.after(paintToolbarHtml(bid));
+    bindPaintToggle(tid, area);
+    bindPaintToolbar(bid, () => area);
+  }
+  syncPaintUi(area);
+}
+function setupPassagePaint() {
+  bindPaintToggle("mPaintToggle", "medEdit");
+  bindPaintToggle("sPaintToggle", "sermonEdit");
+  bindPaintToolbar("mPaintToolbar", () => "medEdit");
+  bindPaintToolbar("sPaintToolbar", () => "sermonEdit");
+  document.addEventListener("selectionchange", rememberPaintSelection);
+  document.addEventListener("pointerup", () => setTimeout(rememberPaintSelection, 0));
+}
+function paintBlocksStar(ev) {
+  const area = areaOfNode(ev.target);
+  if (area !== "medEdit" || !paintAreaOn(area)) return false;
+  if (ev.target.closest("[data-del],[data-edit]")) return false;
+  return !!ev.target.closest(".pv");
+}
+
 function normalizeSermon(raw) {
   const src = raw || {};
   const sm = { ...emptySermon(), ...src };
@@ -2826,6 +3841,12 @@ function normalizeSermon(raw) {
   else if (src.note != null) sm.note = String(src.note);
   else delete sm.note;
   ["service","serviceOther","preacher","title","summary","memorable","apply","prayer"].forEach(k => { sm[k] = String(sm[k] || ""); });
+  if (typeof src.noteHtml === "string") {
+    const safeNote=sermonFormattedHtml(sm);
+    sm.noteHtml=safeNote;
+  } else delete sm.noteHtml;
+  if (Object.prototype.hasOwnProperty.call(src, "passageMarks")) sm.passageMarks = cleanPassageMarks(src.passageMarks);
+  else delete sm.passageMarks;
   sm.showKrv = sm.showKrv !== false;
   sm.showKjv = !!sm.showKjv;
   sm.appliedDone = !!sm.appliedDone;
@@ -2863,7 +3884,13 @@ function putSermon(iso, sermon) {
   // Never blank or delete a saved sermon just because the form looks empty.
   if (!sermonHasContent(sm)) return;
   // 기존 저장 방식에 새 필드가 없으면 이전에 저장된 새 노트를 유지
-  if (prev && typeof sm.note !== "string" && typeof prev.note === "string") sm.note = prev.note;
+  if (prev && typeof sm.note !== "string" && typeof prev.note === "string") {
+    sm.note = prev.note;
+    if (typeof prev.noteHtml === "string") sm.noteHtml=prev.noteHtml;
+    else delete sm.noteHtml;
+  } else if (prev && typeof sm.noteHtml !== "string" && typeof prev.noteHtml === "string" && sermonNoteText(sm)===sermonNoteText(prev)) {
+    sm.noteHtml=prev.noteHtml;
+  }
   // 원래 대지별 노트는 백업으로 남겨 둠
   if (prev && !sm.points.some(t => (t||"").trim()) && prev.points.some(t => (t||"").trim())) sm.points = [...prev.points];
   const TEXT = ["preacher","title","summary","memorable","apply","prayer"];
@@ -2872,14 +3899,19 @@ function putSermon(iso, sermon) {
     ["service","serviceOther", ...TEXT].forEach(k => { sm[k] = prev[k]; });
     sm.points = [...prev.points];
     sm.note = sermonNoteText(prev);
+    if (typeof prev.noteHtml === "string") sm.noteHtml=sermonFormattedHtml(prev);
+    else delete sm.noteHtml;
   } else if (prev && textOf(prev) && !textOf(sm)) {
     // 글 칸을 모두 비운 채 예배 구분만 남은 경우에도 기존 글을 빈 칸으로 덮지 않음
     TEXT.forEach(k => { sm[k] = prev[k]; });
     sm.points = [...prev.points];
     sm.note = sermonNoteText(prev);
+    if (typeof prev.noteHtml === "string") sm.noteHtml=sermonFormattedHtml(prev);
+    else delete sm.noteHtml;
   }
   // 저장할 때 예전 대지별 노트를 새 설교 노트 칸으로 옮김
   if (typeof sm.note !== "string") sm.note = legacySermonNote(sm);
+  if (typeof sm.noteHtml === "string") sm.noteHtml=sermonFormattedHtml(sm);
   pendingSermonDeletes.delete(iso);
   sm.updatedAt = new Date().toISOString();
   if (!data.sermons) data.sermons = {};
@@ -2982,7 +4014,7 @@ function fillSermonForm() {
   $("sChipKrv").classList.toggle("on", sm.showKrv !== false);
   $("sChipKjv").classList.toggle("on", !!sm.showKjv);
   $("s-summary").value = sm.summary || "";
-  $("s-note").value = sermonNoteText(sm);
+  fillNoteEditor(sm);
   resizeSermonNote();
   $("s-memorable").value = sm.memorable || "";
   $("s-apply").value = sm.apply || "";
@@ -3003,10 +4035,14 @@ function gatherSermonForm() {
   sm.showKrv = $("sChipKrv").classList.contains("on");
   sm.showKjv = $("sChipKjv").classList.contains("on");
   sm.summary = $("s-summary").value;
-  const noteVal = $("s-note").value;
+  const noteRunsNow=noteEditorRuns();
+  const noteVal=notePlain(noteRunsNow);
+  const richNow=noteSerialize(noteRunsNow,true);
+  const richBefore=sermonFormattedHtml(sm);
   // 예전 설교를 열기만 한 상태에서는 (클라우드 동기화 포함) 원래 데이터에 새 필드를 만들지 않음.
   // 실제 저장은 putSermon에서 새 필드로 옮김.
   if (typeof sm.note === "string" || noteVal !== sermonNoteText(sm)) sm.note = noteVal;
+  if (richNow || richBefore || typeof sm.noteHtml === "string") sm.noteHtml=richNow;
   sm.memorable = $("s-memorable").value;
   sm.apply = $("s-apply").value;
   sm.prayer = $("s-prayer").value;
@@ -3036,6 +4072,7 @@ function maybeSaveSermonEditor() {
 }
 async function renderSermonPassage() {
   const sm = (view === "sermon-edit" && sermonEditorHydrated) ? gatherSermonForm() : getSermon(sermonDate);
+  paintRenderMarks = cleanPassageMarks(sm.passageMarks);
   const box = $("sPassageBlocks"), attr = $("sAttrLine"), load = $("sBibleLoad");
   const ps = sermonPassages(sm);
   if (!ps.length) {
@@ -3088,6 +4125,7 @@ async function renderSermonView() {
     return;
   }
   const sm = getSermon(iso);
+  paintRenderMarks = cleanPassageMarks(sm.passageMarks);
   try {
     if (sm.showKrv !== false) await loadBible("krv");
     if (sm.showKjv) await loadBible("kjv");
@@ -3112,8 +4150,10 @@ async function renderSermonView() {
     '<div class="ruled ' + (text && text.length>40?"md":"sm") + '">' + (text ? esc(text) : empty) + '</div>' +
   '</section>';
   const note = sermonNoteText(sm);
+  const richView=sermonFormattedHtml(sm);
+  const viewNoteHtml=richView ? noteSerialize(noteSlice(parseStoredNoteHtml(richView),0,note.trimEnd().length)) : esc(note.trimEnd());
   const noteHtml = '<div class="ruled sm sermon-note" id="sViewNote" role="region" aria-label="설교 노트"' +
-    (note.trim() ? ' tabindex="0">' + esc(note.replace(/\s+$/, "")) : '>' + empty) + '</div>';
+    (note.trim() ? ' tabindex="0">' + viewNoteHtml : '>' + empty) + '</div>';
   const svc = sermonServiceLabel(sm);
   const prayer = (sm.prayer||"").trim();
   box.innerHTML =
@@ -3146,6 +4186,7 @@ async function renderSermonView() {
       '<div class="pray-head"><p class="sec-label">기도</p><button type="button" class="btn-to-pray" id="sViewToPray">기도 탭에 추가</button></div>' +
       '<div class="ruled sm">' + (prayer ? esc(prayer) : empty) + '</div>' +
     '</section>';
+  ensureViewPaintControls("sermonView");
 }
 
 /* sermon navigation */
@@ -3553,6 +4594,7 @@ async function renderDayView() {
   const iso = currentDate;
   $("readLabel").innerHTML = dateLabel(iso);
   const e = getEntry(iso);
+  paintRenderMarks = cleanPassageMarks(e.passageMarks);
   const has = entryHasContent(e);
   const box = $("readBody");
   if (!has) {
@@ -3589,10 +4631,11 @@ async function renderDayView() {
       return `<p class="sec-label" style="margin:6px 0 0">${esc(ref)}</p>${row}`;
     }).join("");
   }
-  const field = (n, label, text) => `<section>
-    <p class="sec-label"><span class="sec-n">${n}.</span> ${label}</p>
-    <div class="ruled ${text && text.length>40?"md":"sm"}">${text ? esc(text) : "<span style=\"color:#6b5c4c\">아직 적지 않았어요.</span>"}</div>
-  </section>`;
+  const field = (n, label, key, htmlKey) => {
+    const text = String(e[key] || '').trim();
+    const body = text ? medFieldViewHtml(e, key, htmlKey) : '<span style="color:#6b5c4c">아직 적지 않았어요.</span>';
+    return '<section><p class="sec-label"><span class="sec-n">' + n + '.</span> ' + label + '</p><div class="ruled med-view ' + (text && text.length>40 ? 'md' : 'sm') + '">' + body + '</div></section>';
+  };
   box.innerHTML = `
     <div class="day-tools"><span class="day-mood">오늘 마음 · ${esc(e.mood || "맑음")}</span>
       <button type="button" class="btn-write ghost" id="btnEditThis">이 날 묵상 고치기</button>
@@ -3605,13 +4648,14 @@ async function renderDayView() {
       <p class="sec-label">마음에 남는 구절</p>
       ${hiBox}
     </section>
-    ${field("1","오늘 본문의 내용", (e.summary||"").trim())}
-    ${field("2","주석에서 찾은 내용", (e.notes||"").trim())}
-    ${field("3","하나님은 어떤 분이신가", (e.whoGod||"").trim())}
-    ${field("4","느낀 점", (e.feeling||"").trim())}
-    ${field("5","적용점", (e.apply||"").trim())}
-    ${field("6","기도", (e.prayer||"").trim())}
+    ${field("1","오늘 본문의 내용", "summary", "summaryHtml")}
+    ${field("2","주석에서 찾은 내용", "notes", "notesHtml")}
+    ${field("3","하나님은 어떤 분이신가", "whoGod", "whoGodHtml")}
+    ${field("4","느낀 점", "feeling", "feelingHtml")}
+    ${field("5","적용점", "apply", "applyHtml")}
+    ${field("6","기도", "prayer", "prayerHtml")}
   `;
+  ensureViewPaintControls("medView");
 }
 function askDeleteConfirm() {
   return new Promise(resolve => {
@@ -3719,8 +4763,16 @@ qsa("#moodRow [data-mood]").forEach(b => b.addEventListener("click", () => {
   b.classList.add("on");
   autosaveToday();
 }));
-["f-summary","f-notes","f-whoGod","f-feeling","f-apply","f-prayer"].forEach(id => {
-  $(id).addEventListener("input", () => { autosaveToday(); scheduleSaveConfirm(); });
+setupMeditationEditors();
+setupPassagePaint();
+MED_FIELDS.forEach(([id]) => {
+  const el = $(id);
+  if (!el) return;
+  Object.defineProperty(el, "value", {
+    configurable: true,
+    get() { return notePlain(richEditorRuns(el)); },
+    set(v) { fillRichEditor(el, String(v == null ? "" : v), ""); }
+  });
 });
 $("chipKrv").onclick = () => {
   const e = gatherTodayForm();
@@ -3875,6 +4927,7 @@ $("sheetLayer").addEventListener("click", onPickClick);
 
 $("highlightBox").addEventListener("click", onVerseClick);
 function onVerseClick(ev) {
+  if (paintBlocksStar(ev)) return;
   if (ev.target.closest("[data-del],[data-edit]")) return;
   const pv = ev.target.closest(".pv");
   const e = currentEntry();
@@ -4057,17 +5110,10 @@ document.addEventListener("click", ev => {
   if (!ev.target.closest("#svcWrap")) closeServiceMenu();
 });
 
-["s-serviceOther","s-preacher","s-title","s-summary","s-note","s-memorable","s-apply","s-prayer"].forEach(id => {
+["s-serviceOther","s-preacher","s-title","s-summary","s-memorable","s-apply","s-prayer"].forEach(id => {
   $(id).addEventListener("input", () => { autosaveSermon(); scheduleSermonSaveConfirm(); });
 });
-$("s-note").addEventListener("input", () => {
-  resizeSermonNote();
-  const el = $("s-note");
-  // 글 끝에 입력할 때 새 줄이 보이도록 아래로 이동
-  if (el.selectionStart === el.value.length && el.selectionEnd === el.value.length && el.scrollHeight > el.clientHeight) {
-    el.scrollTop = el.scrollHeight;
-  }
-});
+setupNoteEditor();
 window.addEventListener("resize", resizeSermonNote);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(resizeSermonNote);
 
