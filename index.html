@@ -1167,6 +1167,8 @@ body.review-pop-open{overflow:hidden}
 #s-note{outline:none;caret-color:#3a3026;cursor:text;white-space:pre-wrap}
 #s-note:focus{border-color:rgba(130,95,50,.65)}
 #s-note:empty::before{content:attr(data-placeholder);color:#b5a894;pointer-events:none}
+#s-note.rich-blank::before,.med-rich.rich-blank::before{content:attr(data-placeholder);color:#b5a894;pointer-events:none;float:left;height:0}
+#s-note.rich-blank:empty::before,.med-rich.rich-blank:empty::before{float:none;height:auto}
 #s-note::selection,#s-note *::selection{background:rgba(160,120,90,.22)}
 .note-toolbar{
  display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;
@@ -1206,6 +1208,35 @@ body.review-pop-open{overflow:hidden}
  .note-swatch{width:11px;height:11px}
  .note-swatch.letter{width:auto;min-width:0;height:auto;font-size:14px}
  .note-toolbar .note-clear{margin-left:auto;min-height:28px;padding:2px 10px}
+}
+
+/* ===== 예배 구분 편집 · 예배명 ===== */
+.svc-select-row{display:flex;align-items:center;gap:8px}
+.svc-select-row .svc-wrap{flex:1;min-width:0}
+.svc-select-row .svc-btn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#svcEditBtn{flex:0 0 auto;white-space:nowrap}
+.svc-name-label{display:block}
+#svcCatLayer{z-index:60}
+.confirm-card.svc-cat-card{max-width:540px;max-height:calc(100vh - 32px);overflow:auto;background-color:#fbf5e6;background-image:none;box-sizing:border-box}
+.svc-cat-help{margin:0 0 14px;font-size:14px;line-height:1.5;color:#5a4e40;word-break:keep-all}
+.svc-cat-list{list-style:none;margin:0 0 14px;padding:0;max-height:48vh;overflow-y:auto;border-top:1px solid rgba(160,120,90,.22)}
+.svc-cat-row{display:flex;align-items:center;gap:5px;padding:7px 2px;border-bottom:1px solid rgba(160,120,90,.22);min-height:48px;box-sizing:border-box}
+.svc-cat-name{flex:1;min-width:0;font-size:17px;color:#3a3026;overflow-wrap:anywhere}
+.svc-cat-card input{min-width:0;flex:1;width:100%;box-sizing:border-box;border:1px solid rgba(160,120,90,.35);border-radius:6px;background:#fffaf0;color:#3a3026;font-family:inherit;font-size:16px;padding:6px 10px}
+.svc-cat-row button{flex:0 0 auto;border:1px solid var(--btn-border);background:rgba(255,255,255,.5);border-radius:14px;padding:3px 9px;min-height:30px;font-size:13px;color:#3a3026;cursor:pointer}
+.svc-cat-row button:hover:not(:disabled){background:rgba(176,138,74,.14)}
+.svc-cat-row button:disabled{opacity:.35;cursor:default}
+.svc-cat-row .svc-cat-del{color:#8a3b2e}
+.svc-cat-add{display:flex;gap:8px}
+.svc-cat-add .btn-write{width:auto;flex:0 0 auto}
+.svc-cat-error{min-height:20px;margin:8px 0 6px;font-size:14px;color:#9e3028}
+.svc-cat-empty{padding:12px 2px;color:#6b5c4c;font-size:15px}
+.svc-opt{overflow-wrap:anywhere}
+.sermon-badge{overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+@media(max-width:700px){
+ #svcCatLayer{padding:12px}
+ .confirm-card.svc-cat-card{padding:18px 14px 14px}
+ .svc-cat-row button{padding:3px 6px}
 }
 </style>
 </head>
@@ -1500,11 +1531,18 @@ body.review-pop-open{overflow:hidden}
           <section class="sermon-meta">
             <div>
               <p class="sec-label">예배 구분</p>
+              <div class="svc-select-row">
               <div class="svc-wrap" id="svcWrap">
                 <button type="button" class="svc-btn placeholder" id="svcBtn" aria-haspopup="listbox" aria-expanded="false">예배 구분을 골라 주세요</button>
                 <div class="svc-menu" id="svcMenu" role="listbox" hidden></div>
               </div>
+              <button type="button" class="btn-to-pray" id="svcEditBtn" aria-haspopup="dialog">구분 편집</button>
+              </div>
               <input class="line svc-other" id="s-serviceOther" placeholder="예배 구분을 직접 적어 주세요" hidden>
+            </div>
+            <div>
+              <label class="sec-label svc-name-label" for="s-serviceName">예배명</label>
+              <input class="line" id="s-serviceName" placeholder="예: 시무예배 (선택 입력)" maxlength="200">
             </div>
             <div>
               <p class="sec-label">설교자</p>
@@ -1656,6 +1694,22 @@ body.review-pop-open{overflow:hidden}
   </div>
 </div>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" class="toast-act" id="toastAction" hidden></button></div>
+
+<div class="confirm-layer" id="svcCatLayer" hidden>
+  <div class="confirm-card svc-cat-card" role="dialog" aria-modal="true" aria-labelledby="svcCatTitle">
+    <p class="confirm-title" id="svcCatTitle">예배 구분 편집</p>
+    <p class="svc-cat-help">이름을 바꾸면 그 구분을 쓰는 기존 설교도 함께 바뀌어요. 구분을 지워도 저장된 설교는 그대로 남아요. 바꾼 내용은 바로 저장돼요.</p>
+    <ol class="svc-cat-list" id="svcCatList"></ol>
+    <div class="svc-cat-add">
+      <input type="text" id="svcCatNew" maxlength="30" placeholder="새 예배 구분 이름" aria-label="새 예배 구분 이름">
+      <button type="button" class="btn-write" id="svcCatAdd">추가</button>
+    </div>
+    <p class="svc-cat-error" id="svcCatError" role="alert"></p>
+    <div class="confirm-actions">
+      <button type="button" class="btn-write" id="svcCatClose">완료</button>
+    </div>
+  </div>
+</div>
 
 <div class="confirm-layer" id="confirmLayer" hidden>
   <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
@@ -1963,13 +2017,18 @@ function loadLocal() {
     pendingSermonDeletes = new Set(Array.isArray(raw.pendingSermonDeletes) ? raw.pendingSermonDeletes : []);
     const sermons = (raw.sermons && typeof raw.sermons === "object") ? { ...raw.sermons } : {};
     pendingSermonDeletes.forEach(iso => { delete sermons[iso]; });
-    return {
+    const loaded = {
       entries,
       prayers: Array.isArray(raw.prayers) ? raw.prayers : [],
       verses,
       reading: raw.reading && typeof raw.reading === "object" ? raw.reading : {},
       sermons
     };
+    if (Array.isArray(raw.sermonCategories)) {
+      loaded.sermonCategories = cleanSermonCategories(raw.sermonCategories);
+      loaded.sermonCategoriesUpdatedAt = typeof raw.sermonCategoriesUpdatedAt === "string" ? raw.sermonCategoriesUpdatedAt : "";
+    }
+    return loaded;
   } catch (e) { return emptyData(); }
 }
 function saveLocal() {
@@ -2081,12 +2140,18 @@ async function flushCloud() {
       const sm = normalizeSermon(data.sermons[iso]);
       if (sermonHasContent(sm)) await setDoc(sermonRef(uid, iso), sm);
     }
-    await setDoc(metaRef(uid), {
+    const metaPayload = {
       prayers: data.prayers,
       verses: data.verses,
       reading: data.reading,
       updatedAt: new Date().toISOString()
-    }, { merge: true });
+    };
+    // 기본 목록만 쓰는 기기가 다른 기기의 사용자 지정 목록을 덮지 않도록 함
+    if (Array.isArray(data.sermonCategories)) {
+      metaPayload.sermonCategories = cleanSermonCategories(data.sermonCategories);
+      metaPayload.sermonCategoriesUpdatedAt = data.sermonCategoriesUpdatedAt || "";
+    }
+    await setDoc(metaRef(uid), metaPayload, { merge: true });
     dirty = false;
   } catch (err) {
     console.warn(err);
@@ -2124,6 +2189,18 @@ function mergeData(local, cloudEntries, cloudMeta) {
   });
   out.verses = [...vId.values()];
   out.sermons = mergeSermons(local.sermons || {}, cloudSermons || {});
+  const localCats = Array.isArray(local.sermonCategories) ? local : null;
+  const cloudCats = cloudMeta && Array.isArray(cloudMeta.sermonCategories) ? cloudMeta : null;
+  let chosenCats = localCats || cloudCats;
+  if (localCats && cloudCats) {
+    const lt = String(localCats.sermonCategoriesUpdatedAt || "");
+    const ct = String(cloudCats.sermonCategoriesUpdatedAt || "");
+    chosenCats = lt > ct ? localCats : cloudCats;
+  }
+  if (chosenCats) {
+    out.sermonCategories = cleanSermonCategories(chosenCats.sermonCategories);
+    out.sermonCategoriesUpdatedAt = typeof chosenCats.sermonCategoriesUpdatedAt === "string" ? chosenCats.sermonCategoriesUpdatedAt : "";
+  }
   out.reading = { ...(cloudMeta.reading||{}) };
   Object.keys(local.reading||{}).forEach(k => {
     const set = new Set([...(out.reading[k]||[]), ...(local.reading[k]||[])]);
@@ -2151,7 +2228,26 @@ function listenCloud(uid) {
     if (keepEntry && entryHasContent(keepEntry)) data.entries[keepDate] = keepEntry;
     if (keepSermon && sermonHasContent(keepSermon)) data.sermons[keepSermonDate] = keepSermon;
     saveLocal();
-    if (!editing) render();
+    if (editingSermon) {
+      // 열려 있는 설교 편집 화면 전체를 다시 그리지 않음.
+      const noteEl = $("s-note");
+      if (!richEditorBusy(noteEl)) {
+        const sm = getSermon(sermonDate);
+        const text = sermonNoteText(sm);
+        const rich = sermonFormattedHtml(sm);
+        const runs = rich ? parseStoredNoteHtml(rich) : (text ? [{text,hl:"",tc:""}] : []);
+        if (noteSerialize(noteScan(noteEl,true).runs) !== noteSerialize(runs)) fillNoteEditor(sm);
+      }
+    } else if (!editing) {
+      const paintArea = view === "today-read" ? "medView" : view === "sermon-read" ? "sermonView" : null;
+      const paintRange = paintArea && paintModes[paintArea] ? currentPaintRange(paintArea) : null;
+      const paintSelecting = paintRange && document.contains(paintRange.commonAncestorContainer);
+      if (!paintSelecting) render();
+    }
+    if ($("svcCatLayer") && !$("svcCatLayer").hidden) {
+      if (svcCatRenaming === null) renderSvcCatEditor();
+    }
+    if (editingSermon) renderServiceSelect();
     applyingCloud = false;
     maybeShowReviewPopup();
   };
@@ -2314,6 +2410,7 @@ function editorCanSave() {
 }
 function autosaveToday() {
   if (!editorCanSave()) return;
+  if (anyRichComposing("meditation")) return;
   const e = gatherTodayForm();
   putEntry(currentDate, e);
   $("saveDot").textContent = "저장됨";
@@ -2324,7 +2421,7 @@ function autosaveToday() {
 function scheduleSaveConfirm() {
   clearTimeout(scheduleSaveConfirm._t);
   scheduleSaveConfirm._t = setTimeout(() => {
-    if (!editorCanSave()) return;
+    if (!editorCanSave() || anyRichComposing("meditation")) return;
     autosaveToday();
     toast("저장되었습니다", 1500);
   }, 1500);
@@ -2365,7 +2462,7 @@ async function renderPassage() {
   }
   load.hidden = true;
   const both = needKrv && needKjv;
-  box.innerHTML = ps.map((p, pi) => {
+  const passageHtml = ps.map((p, pi) => {
     const rows = p.verses.map(v => verseRowHtml(e, p.book, p.chapter, v, needKrv, needKjv, both, true)).join("");
     return `<div class="pass-block" data-pi="${pi}">
       <div class="pass-head">
@@ -2376,6 +2473,7 @@ async function renderPassage() {
       <div class="passage">${rows || `<div class="passage empty">이 범위에 해당하는 구절을 찾지 못했어요.</div>`}</div>
     </div>`;
   }).join("");
+  setPassageHtml(box, passageHtml, 'medEdit');
   const parts = [];
   if (needKrv) parts.push("성경전서 개역한글판, 대한성서공회 1961");
   if (needKjv) parts.push("King James Version");
@@ -2566,7 +2664,7 @@ function renderCollectDetail() {
     const sdates = collectMonthSermons();
     const items = sdates.map(iso => {
       const sm = getSermon(iso);
-      const svc = sermonServiceLabel(sm);
+      const svc = sermonServiceDisplay(sm);
       const refs = sermonRefs(sm);
       const text = (sm.summary||"").trim() || sermonNoteText(sm).trim();
       return '<div class="collect-item' + (iso===collectSel ? " sel" : "") + '" data-iso="' + iso + '">' +
@@ -2792,9 +2890,9 @@ function renderSearch(q) {
       if (!hasSermon(iso)) return;
       const sm = getSermon(iso);
       const ref = sermonRefs(sm) || "";
-      const fields = [sermonServiceLabel(sm), sm.serviceOther, sm.preacher, sm.title, ref, sm.summary, sermonNoteText(sm), sm.memorable, sm.apply, sm.prayer];
+      const fields = [sermonServiceLabel(sm), String(sm.serviceName || "").trim(), sermonServiceDisplay(sm), sm.serviceOther, sm.preacher, sm.title, ref, sm.summary, sermonNoteText(sm), sm.memorable, sm.apply, sm.prayer];
       const hit = fields.find(f => match(f));
-      if (hit) hits.push({ type:"sermon", iso, ref: "설교" + ((sm.title||"").trim() ? " · " + sm.title.trim() : (ref ? " · " + ref : "")), text: hit, date: iso });
+      if (hit) hits.push({ type:"sermon", iso, ref: "설교" + ((sm.title||"").trim() ? " · " + sm.title.trim() : (ref ? " · " + ref : "")) + ((sm.serviceName||"").trim() ? " · " + sermonServiceDisplay(sm) : ""), text: hit, date: iso });
     });
     data.prayers.forEach(p => {
       if (match(p.text)) hits.push({ type:"pray", iso: (p.createdAt||"").slice(0,10), ref:"기도", text: p.text });
@@ -2945,7 +3043,7 @@ async function applyPicker() {
 
 
 /* ===== 설교 (sermon) ===== */
-const SERVICE_TYPES = ["주일 1부","주일 2부","주일 3부","주일 4부","대학부","대청부","수양회","섬김수양회","리트릿","특강"];
+const SERVICE_TYPES = ["주일 1부","주일 2부","주일 3부","주일 4부","대학부","대청부","토비새","수양회","섬김수양회","리트릿","특강"];
 const SERVICE_OTHER = "기타";
 let svcChoice = "";
 
@@ -3034,6 +3132,10 @@ function noteScan(root, live=false) {
       walk(n,h,t);
     });
   };
+  if (live && root.nodeType===1 && root.childNodes.length===1 &&
+      root.firstChild.nodeName==="BR") {
+    return {runs:[],pieces:[],length:0};
+  }
   walk(root,"","");
   return {runs,pieces,length};
 }
@@ -3174,38 +3276,78 @@ function changedNote() {
   }
 }
 function restoreNoteHistory(redo=false) {
+  if (richState(richEl).composing) return;
   const from=redo?richState(richEl).redo:richState(richEl).undo;
   const to=redo?richState(richEl).undo:richState(richEl).redo;
   if (!from.length) return;
-  to.push(noteSnapshot());
+  const current=noteSnapshot();
+  to.push(current);
   const st=from.pop();
   renderNoteEditorRuns(st.runs);
-  setNoteSelection(st.start,st.end);
+  // 실행 취소/다시 실행 후 커서를 바뀐 글자 위치에 둠
+  const beforeText=notePlain(current.runs), afterText=notePlain(st.runs);
+  let prefix=0;
+  while(prefix<beforeText.length && prefix<afterText.length && beforeText[prefix]===afterText[prefix]) prefix++;
+  let suffix=0;
+  while(suffix<beforeText.length-prefix && suffix<afterText.length-prefix &&
+        beforeText[beforeText.length-1-suffix]===afterText[afterText.length-1-suffix]) suffix++;
+  const caret=afterText.length-suffix;
+  setNoteSelection(caret,caret);
   richState(richEl).hist=noteSnapshot();
   richState(richEl).time=0;
   changedNote();
 }
-function fillRichEditor(el, text, rich) {
+function richEditorBusy(el) {
+  if (!el) return false;
+  const st=richState(el);
+  return !!st.composing || document.activeElement===el || el.contains(document.activeElement);
+}
+function anyRichComposing(kind) {
+  return Object.keys(richEditors).some(id => {
+    const el=$(id);
+    if (!el || !richEditors[id].composing) return false;
+    return kind==="meditation" ? el.dataset.richKind==="meditation" : el.dataset.richKind!=="meditation";
+  });
+}
+function loadRichEditor(el, runs, protect=false) {
   useRich(el);
-  const runs=rich ? parseStoredNoteHtml(rich) : (text ? [{text,hl:"",tc:""}] : []);
+  const st=richState(el);
+  const same=st.loadedKey===richDateKey(el);
+  if (protect && same) {
+    if (richEditorBusy(el)) return;
+    if (applyingCloud && noteSerialize(noteScan(el,true).runs)===noteSerialize(runs)) return;
+  }
+  const active=document.activeElement===el || el.contains(document.activeElement);
+  const saved=same ? (readNoteSelection() || st.saved) : null;
+  const top=el.scrollTop;
   renderNoteEditorRuns(runs);
-  richState(richEl).saved=null;
-  richState(richEl).format=null;
+  el.classList.remove("rich-blank");
+  st.loadedKey=richDateKey(el);
+  st.saved=null;
+  st.format=null;
+  if (!same) {st.composing=false;st.compositionPending=false;}
+  if (active && saved && saved.date===richDateKey(el)) {
+    const len=notePlain(runs).length;
+    setNoteSelection(Math.min(saved.start,len),Math.min(saved.end,len));
+  }
+  if (same) el.scrollTop=top;
   resetNoteHistory();
 }
+function fillRichEditor(el, text, rich, protect=false) {
+  const runs=rich ? parseStoredNoteHtml(rich) : (text ? [{text,hl:"",tc:""}] : []);
+  loadRichEditor(el,runs,protect);
+}
 function fillNoteEditor(sm) {
-  useRich("s-note");
+  const el=$("s-note");
   const text=sermonNoteText(sm);
   const rich=sermonFormattedHtml(sm);
   const runs=rich ? parseStoredNoteHtml(rich) : (text ? [{text,hl:"",tc:""}] : []);
-  renderNoteEditorRuns(runs);
-  richState(richEl).saved=null;
-  richState(richEl).format=null;
-  resetNoteHistory();
+  loadRichEditor(el,runs,true);
 }
 function applyNoteFormat(action) {
   if (![...NOTE_HL,...NOTE_TC,"clear"].includes(action)) return;
   const el=richEl;
+  if (richState(el).composing) return;
   const cur=readNoteSelection();
   // 모바일에서 도구 버튼을 누르며 선택 표시가 사라져도 마지막 선택 영역 사용
   const sel=(cur && cur.end>cur.start) ? cur :
@@ -3240,6 +3382,7 @@ function applyNoteFormat(action) {
 }
 function insertNotePlain(text) {
   const el=richEl;
+  if (richState(el).composing) return;
   text=String(text||"").replace(/\r\n?/g,"\n");
   const sel=currentNoteSelection();
   const runs=noteScan(el,true).runs;
@@ -3362,7 +3505,7 @@ function setupNoteEditor(elId="s-note", barId="sNoteToolbar") {
   });
 
   el.addEventListener("keydown",ev=>{useRich(el);
-    if (ev.isComposing || ev.keyCode===229) return;
+    if (richState(el).composing || ev.isComposing || ev.keyCode===229) return;
     const mod=ev.ctrlKey || ev.metaKey;
     if (mod && !ev.altKey && ev.key.toLowerCase()==="z") {
       ev.preventDefault();restoreNoteHistory(ev.shiftKey);return;
@@ -3381,6 +3524,10 @@ function setupNoteEditor(elId="s-note", barId="sNoteToolbar") {
   });
   el.addEventListener("beforeinput",ev=>{useRich(el);
     const type=ev.inputType||"";
+    if (richState(el).composing || ev.isComposing) {
+      if (type==="historyUndo" || type==="historyRedo") ev.preventDefault();
+      return;
+    }
     if (type==="historyUndo" || type==="historyRedo") {
       ev.preventDefault();restoreNoteHistory(type==="historyRedo");return;
     }
@@ -3398,42 +3545,73 @@ function setupNoteEditor(elId="s-note", barId="sNoteToolbar") {
   });
 
   
+  const st=richState(el);
   const afterInput=()=>{
-    let runs=noteScan(el,true).runs;
-    // 모든 글자를 지웠을 때 브라우저가 남기는 빈 요소 정리
-    if (!notePlain(runs).length || (el.childNodes.length===1 && el.firstChild.nodeName==="BR")) {
-      el.replaceChildren();
-      runs=[];
-    } else {
-      // 브라우저가 만든 div/br을 허용된 형태로 정리
+    useRich(el);
+    const runs=noteScan(el,true).runs;
+    // 편집 중인 DOM은 바꾸지 않음. 정리는 저장할 복사본과 보기 화면에서만 수행.
+    el.classList.toggle("rich-blank",!notePlain(runs).length && el.childNodes.length>0);
+    rememberNoteSelection();
+    recordNoteHistory(false);
+    changedNote();
+  };
+  const finishComposition=()=>{
+    const wasComposing=st.composing || st.compositionPending;
+    st.composing=false;
+    if (!wasComposing) return;
+    useRich(el);
+    st.compositionPending=false;
+    afterInput();
+    st.compositionFinal=noteSerialize(noteScan(el,true).runs);
+    clearTimeout(st.compositionTimer);
+    st.compositionTimer=setTimeout(()=>{st.compositionFinal=null;},0);
+  };
+  el.addEventListener("compositionstart",()=>{
+    useRich(el);
+    rememberNoteSelection();
+    st.composing=true;
+    st.compositionPending=false;
+    st.compositionFinal=null;
+  });
+  el.addEventListener("compositionend",finishComposition);
+  el.addEventListener("input",ev=>{
+    useRich(el);
+    if (st.composing || ev.isComposing) {
+      st.compositionPending=true;
+      return;
+    }
+    if (st.compositionFinal!==null && st.compositionFinal!==undefined) {
+      const final=st.compositionFinal;
+      st.compositionFinal=null;
+      if (final===noteSerialize(noteScan(el,true).runs)) {
+        rememberNoteSelection();
+        return;
+      }
+    }
+    afterInput();
+  });
+  el.addEventListener("blur",()=>{
+    if (st.composing || st.compositionPending) finishComposition();
+    // 편집을 마친 뒤에만 브라우저가 만든 요소를 정리
+    if (!st.composing && document.activeElement!==el) {
+      const runs=noteScan(el,true).runs;
       const clean=[...el.querySelectorAll("*")].every(n =>
         (n.localName==="span" && [...n.attributes].every(a=>a.name==="class")) ||
         (n.localName==="br" && n.hasAttribute("data-note-end")));
       const text=notePlain(runs);
       const hasTail=!!el.querySelector(":scope > [data-note-end]");
       if (!clean || text.endsWith("\n")!==hasTail) {
-        const sel=readNoteSelection();
+        const previous=richEl;
         const top=el.scrollTop;
+        useRich(el);
         renderNoteEditorRuns(runs);
-        if (sel) setNoteSelection(sel.start,sel.end);
+        el.classList.remove("rich-blank");
         el.scrollTop=top;
+        richEl=previous || el;
       }
     }
-    rememberNoteSelection();
-    recordNoteHistory(false);
-    changedNote();
-  };
-  el.addEventListener("compositionstart",()=>{useRich(el);richState(el).composing=true;});
-  el.addEventListener("compositionend",()=>{useRich(el);richState(el).composing=false;afterInput();});
-  el.addEventListener("input",ev=>{useRich(el);
-    if (richState(el).composing || ev.isComposing) {
-      if (el.dataset.richKind!=="meditation") resizeSermonNote();
-      if (el.dataset.richKind==="meditation") { autosaveToday(); scheduleSaveConfirm(); }
-      else { autosaveSermon(); scheduleSermonSaveConfirm(); }
-      return;
-    }
-    afterInput();
   });
+
 }
 
 
@@ -3467,7 +3645,7 @@ function fillMeditationEditors(e) {
   MED_FIELDS.forEach(([id, key, htmlKey]) => {
     const el = $(id);
     if (!el) return;
-    fillRichEditor(el, String(e[key] || ""), medFormattedHtml(e, key, htmlKey));
+    fillRichEditor(el, String(e[key] || ""), medFormattedHtml(e, key, htmlKey), true);
   });
 }
 function gatherMeditationEditors(e) {
@@ -3623,6 +3801,18 @@ function syncPaintUi(area) {
   if (t) { t.classList.toggle("on", on); t.setAttribute("aria-pressed", on ? "true" : "false"); }
   if (bar) bar.hidden = !on;
   paintRoots(area).forEach(root => root.classList.toggle("paint-on", on));
+}
+function setPassageHtml(box, html, area) {
+  const tpl=document.createElement("template");
+  tpl.innerHTML=html;
+  const holder=document.createElement("div");
+  holder.appendChild(tpl.content);
+  if (box.firstChild && box.innerHTML===holder.innerHTML) return;
+  if (applyingCloud && paintModes[area]) {
+    const r=currentPaintRange(area);
+    if (r && box.contains(r.commonAncestorContainer)) return;
+  }
+  box.innerHTML=html;
 }
 function setPaintMode(area, on) {
   paintModes[area] = !!on;
@@ -3841,6 +4031,8 @@ function normalizeSermon(raw) {
   else if (src.note != null) sm.note = String(src.note);
   else delete sm.note;
   ["service","serviceOther","preacher","title","summary","memorable","apply","prayer"].forEach(k => { sm[k] = String(sm[k] || ""); });
+  if (src.serviceName != null) sm.serviceName = String(src.serviceName);
+  else delete sm.serviceName;
   if (typeof src.noteHtml === "string") {
     const safeNote=sermonFormattedHtml(sm);
     sm.noteHtml=safeNote;
@@ -3859,11 +4051,15 @@ function sermonServiceLabel(sm) {
   if (sm.service === SERVICE_OTHER) return (sm.serviceOther || "").trim() ? "기타 · " + sm.serviceOther.trim() : "기타";
   return (sm.service || "").trim();
 }
+function sermonServiceDisplay(sm) {
+  if (!sm) return "";
+  return [sermonServiceLabel(sm), String(sm.serviceName || "").trim()].filter(Boolean).join(" · ");
+}
 function sermonPassages(sm) { return sm ? (sm.passages || []).map(normalizePassage).filter(Boolean) : []; }
 function sermonRefs(sm, short) { return sermonPassages(sm).map(p => formatPassageRef(p, short)).filter(Boolean).join(" · "); }
 function sermonHasWriting(sm) {
   if (!sm) return false;
-  return !!((sm.service||"").trim() || (sm.serviceOther||"").trim() || (sm.preacher||"").trim() || (sm.title||"").trim() ||
+  return !!((sm.serviceName||"").trim() || (sm.service||"").trim() || (sm.serviceOther||"").trim() || (sm.preacher||"").trim() || (sm.title||"").trim() ||
     (sm.summary||"").trim() || (sm.memorable||"").trim() || (sm.apply||"").trim() || (sm.prayer||"").trim() ||
     sermonNoteText(sm).trim());
 }
@@ -3895,6 +4091,17 @@ function putSermon(iso, sermon) {
   if (prev && !sm.points.some(t => (t||"").trim()) && prev.points.some(t => (t||"").trim())) sm.points = [...prev.points];
   const TEXT = ["preacher","title","summary","memorable","apply","prayer"];
   const textOf = (x) => TEXT.some(k => (x[k]||"").trim()) || !!sermonNoteText(x).trim();
+  const originalIncomingServiceName = sm.serviceName;
+  const incomingAllBlank = !sermonHasWriting(sm);
+  const incomingTextBlank = !textOf(sm);
+  let restoreName = false;
+  if (prev && (prev.serviceName||"").trim() && !(originalIncomingServiceName||"").trim()) {
+    if (originalIncomingServiceName === undefined || incomingAllBlank) restoreName = true;
+    else if (incomingTextBlank) {
+      // 다른 글도 모두 빈 경우에는 저장된 예배명을 지우지 않음
+      restoreName = true;
+    }
+  }
   if (prev && sermonHasWriting(prev) && !sermonHasWriting(sm)) {
     ["service","serviceOther", ...TEXT].forEach(k => { sm[k] = prev[k]; });
     sm.points = [...prev.points];
@@ -3909,6 +4116,8 @@ function putSermon(iso, sermon) {
     if (typeof prev.noteHtml === "string") sm.noteHtml=sermonFormattedHtml(prev);
     else delete sm.noteHtml;
   }
+  if (restoreName) sm.serviceName = prev.serviceName;
+  else if (prev && typeof sm.serviceName !== "string" && typeof prev.serviceName === "string") sm.serviceName = prev.serviceName;
   // 저장할 때 예전 대지별 노트를 새 설교 노트 칸으로 옮김
   if (typeof sm.note !== "string") sm.note = legacySermonNote(sm);
   if (typeof sm.noteHtml === "string") sm.noteHtml=sermonFormattedHtml(sm);
@@ -3971,7 +4180,11 @@ function renderServiceSelect() {
   const btn = $("svcBtn");
   btn.textContent = svcChoice === SERVICE_OTHER ? "기타(직접 입력)" : (svcChoice || "예배 구분을 골라 주세요");
   btn.classList.toggle("placeholder", !svcChoice);
-  const opts = SERVICE_TYPES.map(t => '<button type="button" class="svc-opt' + (t===svcChoice?" on":"") + '" role="option" data-svc="' + esc(t) + '">' + esc(t) + '</button>').join("")
+  const list = sermonCategoryList();
+  const opts = list.map(t => '<button type="button" class="svc-opt' + (t===svcChoice?" on":"") + '" role="option" data-svc="' + esc(t) + '">' + esc(t) + '</button>').join("")
+    + ((svcChoice && svcChoice !== SERVICE_OTHER && !list.includes(svcChoice))
+      ? '<button type="button" class="svc-opt on" role="option" aria-selected="true" data-svc="' + esc(svcChoice) + '" data-svc-legacy="1">' + esc(svcChoice) + ' (기존 기록)</button>'
+      : "")
     + '<button type="button" class="svc-opt' + (svcChoice===SERVICE_OTHER?" on":"") + '" role="option" data-svc="' + SERVICE_OTHER + '">기타(직접 입력)</button>';
   $("svcMenu").innerHTML = opts;
   $("s-serviceOther").hidden = svcChoice !== SERVICE_OTHER;
@@ -4002,11 +4215,8 @@ function fillSermonForm() {
   const sm = getSermon(sermonDate);
   $("sEditLabel").innerHTML = dateLabel(sermonDate);
   svcChoice = sm.service || "";
-  if (svcChoice && svcChoice !== SERVICE_OTHER && !SERVICE_TYPES.includes(svcChoice)) {
-    sm.serviceOther = sm.serviceOther || svcChoice;
-    svcChoice = SERVICE_OTHER;
-  }
   $("s-serviceOther").value = sm.serviceOther || "";
+  $("s-serviceName").value = sm.serviceName || "";
   closeServiceMenu();
   renderServiceSelect();
   $("s-preacher").value = sm.preacher || "";
@@ -4030,6 +4240,8 @@ function gatherSermonForm() {
   const sm = getSermon(sermonDate);
   sm.service = svcChoice || "";
   sm.serviceOther = svcChoice === SERVICE_OTHER ? $("s-serviceOther").value : "";
+  const serviceNameNow = $("s-serviceName").value;
+  if (serviceNameNow || typeof sm.serviceName === "string") sm.serviceName = serviceNameNow;
   sm.preacher = $("s-preacher").value;
   sm.title = $("s-title").value;
   sm.showKrv = $("sChipKrv").classList.contains("on");
@@ -4053,6 +4265,7 @@ function sermonEditorCanSave() {
 }
 function autosaveSermon() {
   if (!sermonEditorCanSave()) return;
+  if (anyRichComposing("sermon")) return;
   putSermon(sermonDate, gatherSermonForm());
   $("sSaveDot").textContent = "저장됨";
   clearTimeout(autosaveSermon._t);
@@ -4061,7 +4274,7 @@ function autosaveSermon() {
 function scheduleSermonSaveConfirm() {
   clearTimeout(scheduleSermonSaveConfirm._t);
   scheduleSermonSaveConfirm._t = setTimeout(() => {
-    if (!sermonEditorCanSave()) return;
+    if (!sermonEditorCanSave() || anyRichComposing("sermon")) return;
     autosaveSermon();
     toast("저장되었습니다", 1500);
   }, 1500);
@@ -4094,7 +4307,7 @@ async function renderSermonPassage() {
   }
   load.hidden = true;
   const both = needKrv && needKjv;
-  box.innerHTML = ps.map((p, pi) => {
+  const passageHtml = ps.map((p, pi) => {
     const rows = p.verses.map(v => verseRowHtml(null, p.book, p.chapter, v, needKrv, needKjv, both, false)).join("");
     return '<div class="pass-block" data-pi="' + pi + '">' +
       '<div class="pass-head">' +
@@ -4105,6 +4318,7 @@ async function renderSermonPassage() {
       '<div class="passage">' + (rows || '<div class="passage empty">이 범위에 해당하는 구절을 찾지 못했어요.</div>') + '</div>' +
     '</div>';
   }).join("");
+  setPassageHtml(box, passageHtml, 'sermonEdit');
   const parts = [];
   if (needKrv) parts.push("성경전서 개역한글판, 대한성서공회 1961");
   if (needKjv) parts.push("King James Version");
@@ -4154,7 +4368,7 @@ async function renderSermonView() {
   const viewNoteHtml=richView ? noteSerialize(noteSlice(parseStoredNoteHtml(richView),0,note.trimEnd().length)) : esc(note.trimEnd());
   const noteHtml = '<div class="ruled sm sermon-note" id="sViewNote" role="region" aria-label="설교 노트"' +
     (note.trim() ? ' tabindex="0">' + viewNoteHtml : '>' + empty) + '</div>';
-  const svc = sermonServiceLabel(sm);
+  const svc = sermonServiceDisplay(sm);
   const prayer = (sm.prayer||"").trim();
   box.innerHTML =
     '<div class="day-tools">' +
@@ -4287,7 +4501,7 @@ function weeklySermonDate() {
 }
 function weeklyCardHtml(iso) {
   const sm = getSermon(iso);
-  const svc = sermonServiceLabel(sm);
+  const svc = sermonServiceDisplay(sm);
   const summary = (sm.summary||"").trim();
   const memo = (sm.memorable||"").trim();
   return '<div class="scard weekly-card" data-open-sermon="' + iso + '">' +
@@ -4321,7 +4535,7 @@ function reviewCardsHtml() {
   return '<div class="scard review-card compact"><p class="scard-kicker"><span>다시 꺼내 보기</span></p>' +
     items.map(it => {
       const sm = getSermon(it.iso);
-      const svc = sermonServiceLabel(sm);
+      const svc = sermonServiceDisplay(sm);
       return '<div class="review-item" data-review-iso="' + it.iso + '">' +
         '<div class="rv-body" data-open-sermon="' + it.iso + '">' +
           '<p class="rv-line"><span class="k">' + it.label + ' · ' + shortDate(it.iso) + '</span>' + ((sm.title||"").trim() ? esc(sm.title.trim()) : "제목 없음") + (svc ? '<span class="sermon-badge">' + esc(svc) + '</span>' : "") + '</p>' +
@@ -4380,7 +4594,7 @@ function renderPrevApply() {
   if (!prev) { box.innerHTML = ""; return; }
   const sm = getSermon(prev);
   const apply = (sm.apply||"").trim();
-  const svc = sermonServiceLabel(sm);
+  const svc = sermonServiceDisplay(sm);
   box.innerHTML = '<div class="prev-apply">' +
     '<p class="scard-kicker"><span>지난주 적용점 돌아보기</span><span class="pa-date">· ' + shortDate(prev) + (svc ? " · " + esc(svc) : "") + '</span></p>' +
     ((sm.title||"").trim() ? '<p class="scard-line" style="margin:0 0 2px">' + esc(sm.title.trim()) + '</p>' : "") +
@@ -4407,7 +4621,7 @@ function markReviewPopupShown() {
 }
 function reviewPopupItemHtml(it) {
   const sm = getSermon(it.iso);
-  const svc = sermonServiceLabel(sm);
+  const svc = sermonServiceDisplay(sm);
   const summary = (sm.summary||"").trim();
   const memo = (sm.memorable||"").trim();
   const apply = (sm.apply||"").trim();
@@ -4492,9 +4706,10 @@ function calendarReminderUrl(iso, dow) {
   const d = compactDate(day);
   const snip = firstSummarySnippet(sm.summary);
   const text = "이번 주 말씀" + (snip ? ": " + snip : "");
-  const svc = sermonServiceLabel(sm);
+  const svc = sermonServiceDisplay(sm);
   const lines = [];
-  if (svc) lines.push("예배 구분: " + svc);
+  if (sermonServiceLabel(sm)) lines.push("예배 구분: " + sermonServiceLabel(sm));
+  if ((sm.serviceName||"").trim()) lines.push("예배명: " + sm.serviceName.trim());
   if ((sm.title||"").trim()) lines.push("설교 제목: " + sm.title.trim());
   if ((sm.summary||"").trim()) lines.push("한 줄 요약: " + sm.summary.trim());
   if ((sm.memorable||"").trim()) lines.push("마음에 남는 말씀: " + sm.memorable.trim());
@@ -5110,9 +5325,218 @@ document.addEventListener("click", ev => {
   if (!ev.target.closest("#svcWrap")) closeServiceMenu();
 });
 
-["s-serviceOther","s-preacher","s-title","s-summary","s-memorable","s-apply","s-prayer"].forEach(id => {
+["s-serviceOther","s-serviceName","s-preacher","s-title","s-summary","s-memorable","s-apply","s-prayer"].forEach(id => {
   $(id).addEventListener("input", () => { autosaveSermon(); scheduleSermonSaveConfirm(); });
 });
+
+/* ===== 예배 구분 편집 ===== */
+function cleanSermonCategories(raw) {
+  const out = [];
+  if (!Array.isArray(raw)) return out;
+  const seen = new Set();
+  raw.forEach(v => {
+    if (typeof v !== "string") return;
+    const name = v.trim();
+    if (!name || name === "기타") return;
+    const key = name.replace(/\s+/g, " ").toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(name);
+  });
+  return out;
+}
+function sermonCategoryList() {
+  return Array.isArray(data.sermonCategories) ? cleanSermonCategories(data.sermonCategories) : [...SERVICE_TYPES];
+}
+let svcCatRenaming = null;
+function svcCatKey(name) { return String(name || "").trim().replace(/\s+/g, " ").toLowerCase(); }
+function validateSvcCat(value, original=null) {
+  const name = String(value || "").trim().replace(/\s+/g, " ");
+  if (!name) return {error:"예배 구분 이름을 적어 주세요."};
+  if (name.length > 30) return {error:"예배 구분 이름은 30자까지 적을 수 있어요."};
+  const key = svcCatKey(name);
+  if (key === svcCatKey(SERVICE_OTHER) || key === svcCatKey("기타(직접 입력)")) return {error:"‘기타’는 직접 입력에 쓰는 이름이에요. 다른 이름을 적어 주세요."};
+  const dup = sermonCategoryList().some(c => c !== original && svcCatKey(c) === key);
+  if (dup) return {error:"같은 이름의 예배 구분이 이미 있어요."};
+  return {name};
+}
+function saveSvcCategories(list, rename=null) {
+  if (suppressSave) return false;
+  const prev = { cats:data.sermonCategories, had:Object.prototype.hasOwnProperty.call(data,"sermonCategories"), time:data.sermonCategoriesUpdatedAt, hadTime:Object.prototype.hasOwnProperty.call(data,"sermonCategoriesUpdatedAt"), sermons:data.sermons };
+  let now = Date.now();
+  const prevTime = Date.parse(data.sermonCategoriesUpdatedAt || "") || 0;
+  if (now <= prevTime) now = prevTime + 1;
+  const stamped = new Date().toISOString();
+  data.sermonCategories = cleanSermonCategories(list);
+  data.sermonCategoriesUpdatedAt = new Date(now).toISOString();
+  if (rename) {
+    const next = { ...(data.sermons || {}) };
+    Object.keys(next).forEach(iso => {
+      const sm = next[iso];
+      if (!sm || sm.deleted || sm.service !== rename.from) return;
+      next[iso] = { ...sm, service:rename.to, updatedAt:stamped };
+    });
+    data.sermons = next;
+  }
+  try {
+    const payload = { ...data, pendingDeletes:[...pendingDeletes], pendingRemovedVerseIds:[...pendingRemovedVerseIds], pendingSermonDeletes:[...pendingSermonDeletes] };
+    localStorage.setItem(LS_KEY, JSON.stringify(payload));
+  } catch (err) {
+    if (prev.had) data.sermonCategories = prev.cats; else delete data.sermonCategories;
+    if (prev.hadTime) data.sermonCategoriesUpdatedAt = prev.time; else delete data.sermonCategoriesUpdatedAt;
+    data.sermons = prev.sermons;
+    $("svcCatError").textContent = "저장하지 못했어요. 다시 시도해 주세요.";
+    return false;
+  }
+  if (rename && view === "sermon-edit" && svcChoice === rename.from) svcChoice = rename.to;
+  scheduleCloud();
+  renderServiceSelect();
+  return true;
+}
+function svcCatChange(kind, name, value) {
+  $("svcCatError").textContent = "";
+  const list = sermonCategoryList();
+  const i = list.indexOf(name);
+  let ok = false;
+  if (kind === "add") {
+    const v = validateSvcCat(value);
+    if (v.error) { $("svcCatError").textContent = v.error; return false; }
+    ok = saveSvcCategories([...list, v.name]);
+  } else {
+    if (i < 0) { $("svcCatError").textContent = "목록이 바뀌었어요. 다시 시도해 주세요."; svcCatRenaming = null; renderSvcCatEditor(); return false; }
+    if (kind === "rename") {
+      const v = validateSvcCat(value, name);
+      if (v.error) { $("svcCatError").textContent = v.error; return false; }
+      if (v.name === name) { svcCatRenaming = null; renderSvcCatEditor(); return true; }
+      // 편집 중인 설교의 최신 내용을 먼저 저장해 이름 변경이 덮이지 않게 함
+      if (sermonEditorCanSave()) {
+        const current = gatherSermonForm();
+        if (sermonHasContent(current)) putSermon(sermonDate, current);
+      }
+      list[i] = v.name;
+      ok = saveSvcCategories(list, {from:name, to:v.name});
+    } else if (kind === "delete") {
+      list.splice(i, 1);
+      ok = saveSvcCategories(list);
+    } else if (kind === "up" || kind === "down") {
+      const j = kind === "up" ? i - 1 : i + 1;
+      if (j < 0 || j >= list.length) return false;
+      [list[i], list[j]] = [list[j], list[i]];
+      ok = saveSvcCategories(list);
+    }
+  }
+  if (ok) {
+    if (kind === "rename" || (kind === "delete" && svcCatRenaming === name)) svcCatRenaming = null;
+    renderSvcCatEditor();
+  }
+  return ok;
+}
+function renderSvcCatEditor() {
+  const list = sermonCategoryList();
+  const box = $("svcCatList");
+  const top = box.scrollTop;
+  if (svcCatRenaming !== null && !list.includes(svcCatRenaming)) svcCatRenaming = null;
+  box.innerHTML = list.length ? list.map((name, i) => {
+    const n = esc(name);
+    if (svcCatRenaming === name) {
+      return '<li class="svc-cat-row" data-cat="' + n + '">' +
+        '<input type="text" class="svc-cat-rename-input" maxlength="30" value="' + n + '" aria-label="새 이름">' +
+        '<button type="button" data-cat-action="save-rename">저장</button>' +
+        '<button type="button" data-cat-action="cancel-rename">취소</button></li>';
+    }
+    return '<li class="svc-cat-row" data-cat="' + n + '">' +
+      '<span class="svc-cat-name">' + n + '</span>' +
+      '<button type="button" data-cat-action="up" aria-label="' + n + ' 위로"' + (i===0?" disabled":"") + '>↑ 위</button>' +
+      '<button type="button" data-cat-action="down" aria-label="' + n + ' 아래로"' + (i===list.length-1?" disabled":"") + '>↓ 아래</button>' +
+      '<button type="button" data-cat-action="rename" aria-label="' + n + ' 이름 변경">이름 변경</button>' +
+      '<button type="button" class="svc-cat-del" data-cat-action="delete" aria-label="' + n + ' 삭제">삭제</button></li>';
+  }).join("") : '<li class="svc-cat-empty">등록된 예배 구분이 없어요. 아래에서 추가해 주세요.</li>';
+  box.scrollTop = top;
+}
+function openSvcCatEditor() {
+  closeServiceMenu();
+  svcCatRenaming = null;
+  $("svcCatError").textContent = "";
+  $("svcCatNew").value = "";
+  renderSvcCatEditor();
+  $("svcCatLayer").hidden = false;
+  $("svcCatClose").focus({preventScroll:true});
+}
+function closeSvcCatEditor() {
+  if ($("svcCatLayer").hidden) return;
+  $("svcCatLayer").hidden = true;
+  svcCatRenaming = null;
+  renderServiceSelect();
+  $("svcEditBtn").focus({preventScroll:true});
+}
+function addSvcCatFromInput() {
+  const input = $("svcCatNew");
+  if (svcCatChange("add", null, input.value)) {
+    input.value = "";
+    $("svcCatList").scrollTop = $("svcCatList").scrollHeight;
+  }
+  input.focus({preventScroll:true});
+}
+$("svcEditBtn").addEventListener("click", openSvcCatEditor);
+$("svcCatClose").addEventListener("click", closeSvcCatEditor);
+$("svcCatAdd").addEventListener("click", addSvcCatFromInput);
+$("svcCatLayer").addEventListener("click", ev => {
+  if (ev.target.id === "svcCatLayer") closeSvcCatEditor();
+});
+$("svcCatNew").addEventListener("keydown", ev => {
+  if (ev.key === "Enter" && !ev.isComposing && ev.keyCode !== 229) {
+    ev.preventDefault();
+    addSvcCatFromInput();
+  }
+});
+$("svcCatList").addEventListener("keydown", ev => {
+  if (ev.key === "Enter" && ev.target.classList.contains("svc-cat-rename-input") && !ev.isComposing && ev.keyCode !== 229) {
+    ev.preventDefault();
+    svcCatChange("rename", svcCatRenaming, ev.target.value);
+  }
+});
+$("svcCatList").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-cat-action]");
+  if (!b || b.disabled) return;
+  const row = b.closest(".svc-cat-row");
+  const name = row.dataset.cat;
+  const action = b.dataset.catAction;
+  $("svcCatError").textContent = "";
+  if (action === "rename") {
+    svcCatRenaming = name;
+    renderSvcCatEditor();
+    const input = $("svcCatList").querySelector(".svc-cat-rename-input");
+    if (input) { input.focus(); input.select(); }
+  } else if (action === "save-rename") {
+    svcCatChange("rename", name, row.querySelector(".svc-cat-rename-input").value);
+  } else if (action === "cancel-rename") {
+    svcCatRenaming = null;
+    renderSvcCatEditor();
+  } else {
+    svcCatChange(action, name);
+  }
+});
+document.addEventListener("keydown", ev => {
+  if ($("svcCatLayer").hidden) return;
+  if (ev.key === "Escape") {
+    ev.preventDefault();
+    if (svcCatRenaming !== null) {
+      svcCatRenaming = null;
+      $("svcCatError").textContent = "";
+      renderSvcCatEditor();
+    } else closeSvcCatEditor();
+  } else if (ev.key === "Tab") {
+    const focusable = [...$("svcCatLayer").querySelectorAll("button:not(:disabled),input")].filter(el => el.getClientRects().length);
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length-1];
+    if (ev.shiftKey && (document.activeElement === first || !$("svcCatLayer").contains(document.activeElement))) {
+      ev.preventDefault(); last.focus();
+    } else if (!ev.shiftKey && (document.activeElement === last || !$("svcCatLayer").contains(document.activeElement))) {
+      ev.preventDefault(); first.focus();
+    }
+  }
+});
+
 setupNoteEditor();
 window.addEventListener("resize", resizeSermonNote);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(resizeSermonNote);
@@ -5210,6 +5634,7 @@ window.__dailybread = {
   requestDeleteEntry, deleteEntry, askDeleteConfirm,
   renderPrayers, setPrayerAnswered, markPrayerAnswered, toast, hideToast,
   sortHighlights, toggleAllPickerVerses, scheduleSaveConfirm, renderCollect,
+  sermonCategoryList, sermonServiceDisplay, mergeData, reviewPopupItemHtml, reviewCardsHtml,
   getSermon, putSermon, hasSermon, deleteSermon, requestDeleteSermon, openSermonDay, openSermonEditor, showSermonCalendar,
   gatherSermonForm, fillSermonForm, sermonServiceLabel, addSermonPrayer, mergeSermons,
   calendarReminderUrl, remindDateFor,
